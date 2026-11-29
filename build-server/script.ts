@@ -81,16 +81,65 @@ async function runStaticReactBuild(outdirpath: string) {
   });
 }
 
+async function fetchAIFilesToOutput(projectId: string, outdirpath: string): Promise<void> {
+  await publishLog(`Fetching AI-generated files for project ${projectId}...`);
+  const res = await fetch(`http://api-server:8800/internal/projects/${projectId}/files`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch AI files: HTTP ${res.status}`);
+  }
+
+  const data = (await res.json()) as { files?: Array<{ path: string; content: string }> };
+  const files = data.files || [];
+  if (files.length === 0) {
+    throw new Error('No AI-generated files found for this project');
+  }
+
+  for (const file of files) {
+    const safeRelativePath = file.path.replace(/^\/+/, '');
+    const targetPath = path.join(outdirpath, safeRelativePath);
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, file.content, 'utf8');
+  }
+
+  await publishLog(`Restored ${files.length} AI-generated files into workspace.`);
+}
+
 async function init(): Promise<void> {
   try {
     console.log('Executing script.ts');
     await publishLog('Build started ............');
 
     const outdirpath = path.join(__dirname, '../output');
+
+    if (process.env.SOURCE_TYPE === 'AI') {
+      await fetchAIFilesToOutput(PROJECT_ID, outdirpath);
+    }
     
     // 1. Detect Framework
     const framework = detectFramework(outdirpath);
     await publishLog(`Detected Framework: ${framework}`);
+
+    // 2. Fetch Secrets from API Server
+    let envVars: Record<string, string> = {};
+    try {
+      await publishLog(`Fetching encrypted secrets for project ${PROJECT_ID}...`);
+      // Use the internal vercelserver_default network to contact api-server
+      const res = await fetch(`http://api-server:8800/internal/projects/${PROJECT_ID}/secrets`);
+      if (res.ok) {
+        envVars = await res.json();
+        
+        if (Object.keys(envVars).length > 0) {
+          let envFileContent = "";
+          for (const [key, value] of Object.entries(envVars)) {
+            envFileContent += `${key}=${value}\n`;
+          }
+          fs.writeFileSync(path.join(outdirpath, '.env'), envFileContent);
+          await publishLog(`Injected ${Object.keys(envVars).length} secrets into build environment.`);
+        }
+      }
+    } catch (e) {
+      await publishLog(`Note: Could not fetch secrets (${(e as Error).message})`);
+    }
 
     if (framework === 'REACT_STATIC') {
       // ➔ STATIC S3 PIPELINE
@@ -109,7 +158,7 @@ async function init(): Promise<void> {
       await buildDockerImage(outdirpath, imageName, publishLog);
 
       // Notify Engine
-      await notifyDeployEngine(imageName, SUBDOMAIN, exposedPort, publishLog);
+      await notifyDeployEngine(imageName, SUBDOMAIN, exposedPort, publishLog, envVars);
     }
 
     await publishLog("Deployment completed --------------");

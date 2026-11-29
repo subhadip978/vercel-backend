@@ -9,7 +9,7 @@ const docker = new Docker({ socketPath: '/var/run/docker.sock' });
  * @param networkName - The network to attach the container to.
  * @returns The ID of the started container.
  */
-export async function runContainer(imageName: string, containerName: string, networkName: string): Promise<string> {
+export async function runContainer(imageName: string, containerName: string, networkName: string, envVars: Record<string, string> = {}): Promise<string> {
   try {
     console.log(`[Docker] Pulling image ${imageName}...`);
     
@@ -30,9 +30,13 @@ export async function runContainer(imageName: string, containerName: string, net
     });
 
     console.log(`[Docker] Creating container ${containerName}...`);
+    
+    const dockerEnv = Object.entries(envVars).map(([k, v]) => `${k}=${v}`);
+
     const container = await docker.createContainer({
       Image: imageName,
       name: containerName,
+      Env: dockerEnv,
       HostConfig: {
         NetworkMode: networkName,
       },

@@ -7,7 +7,7 @@ app.use(express.json());
 
 export function setupApiRoutes(network: string, baseProxyDomain: string): void {
   app.post('/deploy', async (req: Request, res: Response) => {
-    const { image, container_name, port } = req.body;
+    const { image, container_name, port, env } = req.body;
 
     if (!image || !container_name || !port) {
       return res.status(400).json({ error: 'image, container_name, and port are required' });
@@ -15,7 +15,7 @@ export function setupApiRoutes(network: string, baseProxyDomain: string): void {
 
     try {
       // 1. Run the container
-      await runContainer(image, container_name, network);
+      await runContainer(image, container_name, network, env);
 
       // 2. Generate the domain and internal address
       const domain = `${container_name}.${baseProxyDomain}`;

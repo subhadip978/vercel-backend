@@ -37,7 +37,8 @@ export async function notifyDeployEngine(
   imageName: string, 
   containerName: string, 
   port: number,
-  publishLog: (msg: string) => void
+  publishLog: (msg: string) => void,
+  envVars: Record<string, string> = {}
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     publishLog(`Notifying Deploy Engine to launch ${containerName} on port ${port}...`);
@@ -45,12 +46,15 @@ export async function notifyDeployEngine(
     const postData = JSON.stringify({
       image: imageName,
       container_name: containerName,
-      port: port
+      port: port,
+      env: envVars
     });
+
+    const deployEnginePort = parseInt(process.env.DEPLOY_ENGINE_PORT || '9080', 10);
 
     const options = {
       hostname: 'ingress-api',
-      port: 8080,
+      port: deployEnginePort,
       path: '/deploy',
       method: 'POST',
       headers: {

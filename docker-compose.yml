@@ -21,7 +21,7 @@ services:
     container_name: vercel_clone_api
     command: sh -c "npx prisma generate && npm run dev" 
     ports:
-      - "8800:8800"
+      - "8001:8800"
     volumes:
       - ./api-server:/usr/src/app
       - /usr/src/app/node_modules
@@ -33,6 +33,13 @@ services:
       - SECRETKEY=${SECRET_ACCESSKEY}
       - DOCKER_NETWORK=vercelserver_default
       - BUCKET_NAME=${BUCKET_NAME:-"vercel-clone-590183880281-ap-south-1-an"}
+      - AI_PROVIDER=${AI_PROVIDER:-gemini}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-3-5-sonnet-latest}
     depends_on:
       redis:
         condition: service_healthy

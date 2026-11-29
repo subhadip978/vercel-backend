@@ -19,13 +19,23 @@ enum DeploymentStatus{
   FAIL
 }
 
+enum SourceType {
+  GIT
+  AI
+}
+
 model Project{
   id String @id @default(uuid())
   name String
-  gitURL String @map("git_url")
+  gitURL String? @map("git_url")
+  normalizedGitURL String? @map("normalized_git_url")
+  branch String @default("main")
+  sourceType SourceType @default(GIT) @map("source_type")
   subDomain String
   customDomain String? @map("custom_domain") 
   deployments Deployment[]
+  envVars EnvironmentVariable[]
+  files ProjectFile[]
   createdAT DateTime @default(now())
 }
 model Deployment{
@@ -33,5 +43,28 @@ model Deployment{
   project Project @relation(fields: [projectId], references: [id])
   projectId String
   status DeploymentStatus @default(QUEUED)
+}
+
+model EnvironmentVariable {
+  id        String   @id @default(uuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  key       String
+  value     String
+  iv        String
+  authTag   String
+
+  @@unique([projectId, key])
+}
+
+model ProjectFile {
+  id        String   @id @default(uuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  path      String
+  content   String
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, path])
 }
 
