@@ -47,16 +47,16 @@ services:
   s3-reverse-proxy:
     build:
       context: ./s3-reverse-proxy
-      target: builder
     container_name: vercel_clone_proxy
-    command: npm run dev
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       - "8000:8000"
     volumes:
-      - ./s3-reverse-proxy:/usr/src/app
-      - /usr/src/app/node_modules
+      - ./s3-reverse-proxy:/app
     environment:
       - BUCKET_NAME=${BUCKET_NAME:-"vercel-clone-590183880281-ap-south-1-an"}
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - BASE_DOMAIN=${BASE_DOMAIN:-localhost}
 
   ingress-api:
     build:

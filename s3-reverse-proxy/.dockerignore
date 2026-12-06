@@ -1,8 +1,6 @@
-node_modules
-dist
-.env
-npm-debug.log
-Dockerfile
-.dockerignore
-.git
-.gitignore
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.git/

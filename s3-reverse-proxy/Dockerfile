@@ -1,50 +1,21 @@
-# Stage 1: Build
-FROM node:20-alpine AS builder
+FROM python:3.11-slim
 
-WORKDIR /usr/src/app
+WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-# Install all dependencies (including devDependencies)
-RUN npm ci
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy the rest of the application code
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . .
 
-# Compile TypeScript to JavaScript
-RUN npm run build
-
-# Stage 2: Production
-FROM node:20-alpine AS runner
-
-WORKDIR /usr/src/app
-
-# Install curl for healthcheck
-RUN apk add --no-cache curl
-
-# Set environment variable to production
-ENV NODE_ENV=production
-
-# Copy package files
-COPY package*.json ./
-
-# Install only production dependencies
-RUN npm ci --only=production
-
-# Copy built assets from builder stage
-COPY --from=builder /usr/src/app/dist ./dist
-
-# Use non-root user for security
-USER node
-
-# Expose port
 EXPOSE 8000
 
-# Add a healthcheck (assuming root path redirects or returns a status)
-# Note: You might need to add a dedicated /health endpoint if / doesn't return 200
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost:8000/ || exit 1
+  CMD curl -f http://localhost:8000/__proxy_health || exit 1
 
-# Start the application
-CMD ["npm", "start"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
