@@ -1,10 +1,17 @@
 import express, { Request, Response } from 'express';
+import http from 'http';
+import { Server as SocketIOServer } from 'socket.io';
 import { z } from 'zod';
 import { PrismaClient } from '@prisma/client';
 import { exec } from 'child_process';
+import Redis from 'ioredis';
 
 const prismaClient = new PrismaClient();
 const app = express();
+const httpServer = http.createServer(app);
+const io = new SocketIOServer(httpServer, {
+  cors: { origin: '*' }
+});
 app.use(express.json({
   verify: (req: any, res, buf) => {
     req.rawBody = buf;
@@ -43,6 +50,47 @@ app.post('/project', async (req: Request, res: Response) => {
   });
 
   return res.json({ status: 'success', data: { project } });
+});
+
+app.get('/projects', async (_req: Request, res: Response) => {
+  try {
+    const projects = await prismaClient.project.findMany({
+      orderBy: { createdAT: 'desc' },
+      include: {
+        deployments: {
+          take: 1,
+          orderBy: { id: 'desc' }
+        },
+        _count: { select: { deployments: true } }
+      }
+    });
+    return res.json({ status: 'success', data: { projects } });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Failed to fetch projects' });
+  }
+});
+
+app.get('/project/:id', async (req: Request, res: Response) => {
+  const { id } = req.params;
+  try {
+    const project = await prismaClient.project.findUnique({
+      where: { id },
+      include: {
+        deployments: {
+          take: 10,
+          orderBy: { id: 'desc' }
+        }
+      }
+    });
+    if (!project) {
+      return res.status(404).json({ error: 'Project not found' });
+    }
+    return res.json({ status: 'success', data: { project } });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Failed to fetch project' });
+  }
 });
 
 async function triggerDeployment(projectId: string) {
@@ -308,6 +356,72 @@ app.get('/internal/projects/:id/files', async (req: Request, res: Response) => {
   }
 });
 
+app.patch('/internal/deployments/:id/status', async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const schema = z.object({
+    status: z.enum(['QUEUED', 'IN_PROGRESS', 'READY', 'FAIL'])
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error });
+  }
+  try {
+    const deployment = await prismaClient.deployment.update({
+      where: { id },
+      data: { status: parsed.data.status }
+    });
+    io.emit('deployment:status', {
+      deploymentId: deployment.id,
+      projectId: deployment.projectId,
+      status: deployment.status
+    });
+    return res.json({ status: 'success', data: { deployment } });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Failed to update deployment status' });
+  }
+});
+
+app.get('/logs/:projectId', async (req: Request, res: Response) => {
+  const { projectId } = req.params;
+  const channel = `logs:${projectId}`;
+
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders();
+  res.write(': connected\n\n');
+
+  const sub = new Redis(process.env.REDIS_URL || 'redis://redis:6379');
+  const heartbeat = setInterval(() => {
+    res.write(': ping\n\n');
+  }, 25000);
+
+  sub.subscribe(channel, (err) => {
+    if (err) {
+      console.error(`Failed to subscribe to ${channel}:`, err);
+    }
+  });
+
+  sub.on('message', (_chan, message) => {
+    const payload = JSON.stringify({
+      log: message,
+      timestamp: new Date().toISOString()
+    });
+    res.write(`data: ${payload}\n\n`);
+  });
+
+  req.on('close', async () => {
+    clearInterval(heartbeat);
+    try {
+      await sub.unsubscribe(channel);
+      await sub.quit();
+    } catch {
+      sub.disconnect();
+    }
+  });
+});
+
 async function startServer() {
   try {
     await prismaClient.$connect();
@@ -317,7 +431,7 @@ async function startServer() {
     process.exit(1);
   }
 
-  app.listen(PORT, () => {
+  httpServer.listen(PORT, () => {
     console.log(`🚀 Server is running at http://localhost:${PORT}`);
   });
 }
