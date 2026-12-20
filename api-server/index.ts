@@ -1,10 +1,12 @@
 import express, { Request, Response } from 'express';
 import http from 'http';
+import { randomUUID } from 'crypto';
 import { Server as SocketIOServer } from 'socket.io';
 import { z } from 'zod';
 import { PrismaClient } from '@prisma/client';
 import { exec } from 'child_process';
 import Redis from 'ioredis';
+import { ActivityContext, AgentActivityEvent, createActivityContext } from './agentActivity';
 
 const prismaClient = new PrismaClient();
 const app = express();
@@ -12,6 +14,47 @@ const httpServer = http.createServer(app);
 const io = new SocketIOServer(httpServer, {
   cors: { origin: '*' }
 });
+
+// --- Agent activity bridge: Redis `agent:<projectId>` <-> Socket.IO rooms ---
+// api-server publishes its own events; build-server publishes deploy events
+// to the same channels. A single subscriber forwards everything to the
+// project's socket room and appends to a capped history list for replay.
+const activityPublisher = new Redis(process.env.REDIS_URL || 'redis://redis:6379');
+activityPublisher.on('error', () => {});
+const activitySubscriber = new Redis(process.env.REDIS_URL || 'redis://redis:6379');
+activitySubscriber.on('error', () => {});
+activitySubscriber.psubscribe('agent:*', () => {});
+activitySubscriber.on('pmessage', (_pattern, _channel, message) => {
+  try {
+    const event = JSON.parse(message) as AgentActivityEvent;
+    if (!event?.projectId || !event?.id) return;
+    io.to(`project:${event.projectId}`).emit('agent:activity', event);
+    activityPublisher.lpush(`agent:history:${event.projectId}`, message).catch(() => {});
+    activityPublisher.ltrim(`agent:history:${event.projectId}`, 0, 299).catch(() => {});
+  } catch {
+    // ignore malformed activity payloads
+  }
+});
+io.on('connection', (socket) => {
+  socket.on('project:join', (payload: unknown) => {
+    if (typeof payload === 'string' && payload) {
+      socket.join(`project:${payload}`);
+    } else if (payload && typeof payload === 'object') {
+      const { projectId, generationId } = payload as { projectId?: unknown; generationId?: unknown };
+      if (typeof projectId === 'string' && projectId) socket.join(`project:${projectId}`);
+      if (typeof generationId === 'string' && generationId) socket.join(`generation:${generationId}`);
+    }
+  });
+});
+
+function publishAgentEvent(event: AgentActivityEvent) {
+  // Direct socket emit (works even if Redis is down); the Redis subscriber
+  // above re-emits bridged build-server events and writes history.
+  // Frontends dedupe by event id, so api-originated events arriving twice
+  // (direct + bridged) render once.
+  io.to(`project:${event.projectId}`).to(`generation:${event.generationId}`).emit('agent:activity', event);
+  activityPublisher.publish(`agent:${event.projectId}`, JSON.stringify(event)).catch(() => {});
+}
 app.use(express.json({
   verify: (req: any, res, buf) => {
     req.rawBody = buf;
@@ -257,14 +300,17 @@ app.get('/internal/projects/:id/secrets', async (req: Request, res: Response) =>
   }
 });
 
-import { generateReactSite } from './aiService';
+import { critiqueDesignWithVision, fixBuildErrorWithAI, fixDesignWithAI, generateReactSite, VisualCritique } from './aiService';
+import { capturePageScreenshots } from './screenshotService';
+import { getSandboxProvider } from './sandboxService';
 
 app.post('/ai/generate', async (req: Request, res: Response) => {
   const schema = z.object({
     prompt: z.string().min(3),
     projectId: z.string().optional(),
     name: z.string().optional(),
-    provider: z.string().optional()
+    provider: z.string().optional(),
+    generationId: z.string().uuid().optional()
   });
 
   const safeParse = schema.safeParse(req.body);
@@ -272,8 +318,9 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
     return res.status(400).json({ error: safeParse.error });
   }
 
-  const { prompt, projectId, name, provider } = safeParse.data;
+  const { prompt, projectId, name, provider, generationId: clientGenerationId } = safeParse.data;
 
+  let activity: ActivityContext | undefined;
   try {
     let project = projectId
       ? await prismaClient.project.findUnique({ where: { id: projectId } })
@@ -299,10 +346,100 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
       select: { path: true, content: true }
     });
 
-    const result = await generateReactSite(prompt, existingFiles, provider);
+    const generationStartedAt = Date.now();
+    activity = createActivityContext(clientGenerationId || randomUUID(), project.id, publishAgentEvent);
+    activity.emit({
+      stage: 'queued',
+      type: 'generation_started',
+      status: 'running',
+      title: 'Generation started',
+      detail: prompt.slice(0, 200),
+    });
+    activity.emit({
+      stage: 'generating',
+      type: 'stage_changed',
+      status: 'running',
+      title: existingFiles.length > 0 ? 'Editing your existing project' : 'Creating a new project',
+      detail: existingFiles.length > 0 ? `${existingFiles.length} existing file(s) loaded` : 'Starting from the base template',
+    });
+
+    const result = await generateReactSite(prompt, existingFiles, provider, activity);
+
+    // Run generated code inside InstaBox AI Sandbox (when INSTABOX_API_KEY is configured)
+    const sandbox = getSandboxProvider();
+    const verification = await sandbox.verifyProjectBuild(
+      result.files,
+      async (errorLog, currentFiles) => {
+        const fixed = await fixBuildErrorWithAI(errorLog, currentFiles, provider, activity);
+        return fixed.files;
+      },
+      activity
+    );
+
+    let finalFiles = verification.files;
+
+    // Visual QA loop: screenshot the built site, let a vision model critique
+    // the design, and apply at most AI_VISUAL_QA_MAX_FIXES (default 1) fixes
+    // while the score improves. Any failure here degrades gracefully and the
+    // sandbox-verified files are saved as-is.
+    let visualQa:
+      | { initialScore: number; finalScore: number; attempts: number; summary: string; issues: VisualCritique['issues'] }
+      | undefined;
+    if (process.env.AI_VISUAL_QA !== 'false') {
+      try {
+        const parsedMin = Number(process.env.AI_VISUAL_QA_MIN_SCORE);
+        const minScore = process.env.AI_VISUAL_QA_MIN_SCORE && Number.isFinite(parsedMin) ? parsedMin : 7;
+        const parsedMaxFixes = parseInt(process.env.AI_VISUAL_QA_MAX_FIXES || '1', 10);
+        const maxFixes = Number.isNaN(parsedMaxFixes) ? 1 : Math.max(0, parsedMaxFixes);
+        const critiquePrompt = `Original user request: ${prompt}\n\nCritique the attached screenshot of the generated website against this request.`;
+
+        const firstShots = await capturePageScreenshots(finalFiles, activity);
+        let critique = await critiqueDesignWithVision(firstShots.desktopJpegBase64, 'image/jpeg', critiquePrompt, activity);
+        const initialScore = critique.score;
+        let bestScore = critique.score;
+        let attempts = 0;
+
+        while (critique.score < minScore && attempts < maxFixes) {
+          attempts++;
+          const scoreBeforeFix = critique.score;
+          const fixed = await fixDesignWithAI(critique, finalFiles, provider, prompt, activity);
+          const fixedShots = await capturePageScreenshots(fixed.files, activity);
+          const fixedCritique = await critiqueDesignWithVision(
+            fixedShots.desktopJpegBase64,
+            'image/jpeg',
+            critiquePrompt,
+            activity
+          );
+          if (fixedCritique.score > bestScore) {
+            finalFiles = fixed.files;
+            bestScore = fixedCritique.score;
+          }
+          critique = fixedCritique;
+          if (fixedCritique.score <= scoreBeforeFix) break;
+        }
+
+        visualQa = {
+          initialScore,
+          finalScore: bestScore,
+          attempts,
+          summary: critique.summary,
+          issues: critique.issues,
+        };
+      } catch (err) {
+        console.warn('[VisualQA] Skipping visual QA, saving files unverified:', (err as Error).message);
+      }
+    }
+
+    activity?.emit({
+      stage: 'saving',
+      type: 'stage_changed',
+      status: 'running',
+      title: 'Saving project files',
+      detail: `${finalFiles.length} file(s)`,
+    });
 
     await prismaClient.$transaction(
-      result.files.map((file) =>
+      finalFiles.map((file) =>
         prismaClient.projectFile.upsert({
           where: { projectId_path: { projectId: project!.id, path: file.path } },
           update: { content: file.content },
@@ -311,6 +448,16 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
       )
     );
 
+    activity?.emit({
+      stage: 'done',
+      type: 'generation_completed',
+      status: 'success',
+      title: 'Website generated',
+      detail: `${finalFiles.length} files · ${result.provider}${verification.verified ? ' · sandbox verified' : ''}${visualQa ? ` · visual QA ${visualQa.initialScore}→${visualQa.finalScore}/10` : ''}`,
+      provider: result.provider,
+      durationMs: Date.now() - generationStartedAt,
+    });
+
     return res.json({
       status: 'success',
       data: {
@@ -318,12 +465,108 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
         subDomain: project.subDomain,
         summary: result.summary,
         provider: result.provider,
-        files: result.files
+        sandboxVerified: verification.verified,
+        sandboxProvider: verification.sandboxProvider,
+        visualQa,
+        files: finalFiles
       }
     });
   } catch (err: any) {
+    activity?.emit({
+      stage: 'failed',
+      type: 'generation_failed',
+      status: 'error',
+      title: 'Generation failed',
+      detail: String(err.message || err).slice(0, 300),
+    });
     console.error('AI generation failed:', err);
     return res.status(500).json({ error: err.message || 'AI generation failed' });
+  }
+});
+
+app.post('/ai/fix', async (req: Request, res: Response) => {
+  const schema = z.object({
+    projectId: z.string().min(1),
+    errorLog: z.string().min(1),
+    provider: z.string().optional(),
+    redeploy: z.boolean().optional().default(false),
+    generationId: z.string().uuid().optional()
+  });
+
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error });
+  }
+
+  const { projectId, errorLog, provider, redeploy, generationId: clientGenerationId } = parsed.data;
+
+  let activity: ActivityContext | undefined;
+  try {
+    const existingFiles = await prismaClient.projectFile.findMany({
+      where: { projectId },
+      select: { path: true, content: true }
+    });
+    if (existingFiles.length === 0) {
+      return res.status(404).json({ error: 'No files found for this project' });
+    }
+
+    const fixStartedAt = Date.now();
+    activity = createActivityContext(clientGenerationId || randomUUID(), projectId, publishAgentEvent);
+    activity.emit({
+      stage: 'fixing_build',
+      type: 'generation_started',
+      status: 'running',
+      title: 'Fix started',
+      detail: errorLog.slice(0, 200),
+    });
+
+    const result = await fixBuildErrorWithAI(errorLog, existingFiles, provider, activity);
+
+    await prismaClient.$transaction(
+      result.files.map((file) =>
+        prismaClient.projectFile.upsert({
+          where: { projectId_path: { projectId, path: file.path } },
+          update: { content: file.content },
+          create: { projectId, path: file.path, content: file.content }
+        })
+      )
+    );
+
+    let deployUrl: string | undefined;
+    if (redeploy) {
+      deployUrl = await triggerDeployment(projectId);
+    }
+
+    activity?.emit({
+      stage: 'done',
+      type: 'generation_completed',
+      status: 'success',
+      title: 'Fix applied',
+      detail: result.summary,
+      provider: result.provider,
+      durationMs: Date.now() - fixStartedAt,
+    });
+
+    return res.json({
+      status: 'success',
+      data: {
+        projectId,
+        summary: result.summary,
+        provider: result.provider,
+        files: result.files,
+        deployUrl
+      }
+    });
+  } catch (err: any) {
+    activity?.emit({
+      stage: 'failed',
+      type: 'generation_failed',
+      status: 'error',
+      title: 'Fix failed',
+      detail: String(err.message || err).slice(0, 300),
+    });
+    console.error('AI fix failed:', err);
+    return res.status(500).json({ error: err.message || 'AI fix failed' });
   }
 });
 
@@ -420,6 +663,27 @@ app.get('/logs/:projectId', async (req: Request, res: Response) => {
       sub.disconnect();
     }
   });
+});
+
+app.get('/agent/:projectId/history', async (req: Request, res: Response) => {
+  const { projectId } = req.params;
+  try {
+    const raw = await activityPublisher.lrange(`agent:history:${projectId}`, 0, 299);
+    const events: AgentActivityEvent[] = [];
+    for (const item of raw) {
+      try {
+        const parsed = JSON.parse(item) as AgentActivityEvent;
+        if (parsed?.id) events.push(parsed);
+      } catch {
+        // skip malformed history entries
+      }
+    }
+    events.reverse(); // stored newest-first via lpush; return chronological
+    return res.json({ status: 'success', data: { events } });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Failed to retrieve agent activity history' });
+  }
 });
 
 async function startServer() {

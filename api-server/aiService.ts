@@ -1,4 +1,7 @@
+import { createHash } from 'crypto';
 import { z } from 'zod';
+import { analyzeProjectFiles, buildRepoMap, findSymbolInFiles, getRelatedFiles } from './codeIntel';
+import { ActivityContext, truncateDetail } from './agentActivity';
 
 export interface GeneratedFile {
   path: string;
@@ -17,12 +20,35 @@ export interface AIGenerationResult {
  */
 export interface LLMProvider {
   readonly name: string;
+  /** Concrete model id this provider will call (env-configured), for activity display. */
+  readonly model?: string;
   generateJSON(systemPrompt: string, userPrompt: string): Promise<string>;
+  generateJSONWithImage?(
+    systemPrompt: string,
+    userPrompt: string,
+    imageBase64: string,
+    mimeType: string
+  ): Promise<string>;
+}
+
+function requestTimeoutSignal(): AbortSignal {
+  const ms = Number(process.env.AI_TIMEOUT_MS || 300000) || 300000;
+  return AbortSignal.timeout(ms);
 }
 
 const readFilesActionSchema = z.object({
   action: z.literal('read_files'),
   paths: z.array(z.string().min(1)).min(1)
+});
+
+const findSymbolActionSchema = z.object({
+  action: z.literal('find_symbol'),
+  symbol: z.string().min(1)
+});
+
+const relatedFilesActionSchema = z.object({
+  action: z.literal('related_files'),
+  path: z.string().min(1)
 });
 
 const applyChangesActionSchema = z.object({
@@ -39,7 +65,28 @@ const applyChangesActionSchema = z.object({
     .min(1)
 });
 
-const aiActionSchema = z.union([readFilesActionSchema, applyChangesActionSchema]);
+const aiActionSchema = z.union([
+  readFilesActionSchema,
+  findSymbolActionSchema,
+  relatedFilesActionSchema,
+  applyChangesActionSchema
+]);
+
+const visualCritiqueSchema = z.object({
+  score: z.number().min(0).max(10),
+  summary: z.string().default(''),
+  issues: z
+    .array(
+      z.object({
+        severity: z.string().default('medium'),
+        element: z.string().default('page'),
+        problem: z.string(),
+        fix: z.string().default('')
+      })
+    )
+    .default([]),
+  strengths: z.array(z.string()).default([])
+});
 
 // In-memory cache of Gemini cachedContent resource names keyed by model+promptHash
 const geminiCacheStore = new Map<string, { name: string; expiresAt: number }>();
@@ -49,7 +96,7 @@ async function getOrCreateGeminiCache(
   model: string,
   systemPrompt: string
 ): Promise<string | null> {
-  const cacheKey = `${model}:${systemPrompt.length}`;
+  const cacheKey = `${model}:${createHash('sha256').update(systemPrompt).digest('hex')}`;
   const existing = geminiCacheStore.get(cacheKey);
   if (existing && existing.expiresAt > Date.now() + 60_000) {
     return existing.name;
@@ -92,6 +139,7 @@ async function getOrCreateGeminiCache(
 
 class GeminiProvider implements LLMProvider {
   readonly name = 'gemini';
+  get model(): string { return process.env.GEMINI_MODEL || 'gemini-2.5-flash'; }
 
   async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -121,7 +169,8 @@ class GeminiProvider implements LLMProvider {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody)
+      body: JSON.stringify(requestBody),
+      signal: requestTimeoutSignal()
     });
 
     if (!response.ok) {
@@ -141,10 +190,60 @@ class GeminiProvider implements LLMProvider {
     }
     return text;
   }
+
+  async generateJSONWithImage(
+    systemPrompt: string,
+    userPrompt: string,
+    imageBase64: string,
+    mimeType: string
+  ): Promise<string> {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not configured in environment variables');
+    }
+
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: requestTimeoutSignal(),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: userPrompt },
+              { inlineData: { mimeType, data: imageBase64 } }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.2,
+          maxOutputTokens: Number(process.env.AI_VISION_MAX_TOKENS || 2000) || 2000
+        }
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Gemini vision API error (${response.status}): ${errText}`);
+    }
+
+    const data: any = await response.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) {
+      throw new Error('Gemini vision returned an empty response');
+    }
+    return text;
+  }
 }
 
 class OpenAIProvider implements LLMProvider {
   readonly name = 'openai';
+  get model(): string { return process.env.OPENAI_MODEL || 'gpt-4o-mini'; }
 
   async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
     const apiKey = process.env.OPENAI_API_KEY;
@@ -159,6 +258,7 @@ class OpenAIProvider implements LLMProvider {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`
       },
+      signal: requestTimeoutSignal(),
       body: JSON.stringify({
         model,
         response_format: { type: 'json_object' },
@@ -192,6 +292,7 @@ class OpenAIProvider implements LLMProvider {
 
 class AnthropicProvider implements LLMProvider {
   readonly name = 'anthropic';
+  get model(): string { return process.env.ANTHROPIC_MODEL || 'claude-3-5-sonnet-latest'; }
 
   async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
     const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -207,6 +308,7 @@ class AnthropicProvider implements LLMProvider {
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01'
       },
+      signal: requestTimeoutSignal(),
       body: JSON.stringify({
         model,
         max_tokens: 8192,
@@ -240,10 +342,160 @@ class AnthropicProvider implements LLMProvider {
   }
 }
 
+class OpenRouterProvider implements LLMProvider {
+  readonly name = 'openrouter';
+  get model(): string { return process.env.OPENROUTER_MODEL || '~google/gemini-flash-latest'; }
+
+  async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+      throw new Error('OPENROUTER_API_KEY is not configured in environment variables');
+    }
+
+    const model = process.env.OPENROUTER_MODEL || '~google/gemini-flash-latest';
+    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        'X-Title': 'Vercel Clone AI Builder',
+      },
+      signal: requestTimeoutSignal(),
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        // Cap output tokens: without this OpenRouter reserves the model's full
+        // context (65k) against the account balance and 402s on low balances.
+        max_tokens: Number(process.env.OPENROUTER_MAX_TOKENS || 16384) || 16384,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`OpenRouter API error (${response.status}): ${errText}`);
+    }
+
+    const data: any = await response.json();
+    const content = data?.choices?.[0]?.message?.content;
+    const text = Array.isArray(content)
+      ? content.map((part: any) => part?.text || '').join('')
+      : content;
+    if (!text) {
+      throw new Error('OpenRouter returned an empty response');
+    }
+    return text;
+  }
+
+  async generateJSONWithImage(
+    systemPrompt: string,
+    userPrompt: string,
+    imageBase64: string,
+    mimeType: string
+  ): Promise<string> {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+      throw new Error('OPENROUTER_API_KEY is not configured in environment variables');
+    }
+
+    const model =
+      process.env.OPENROUTER_VISION_MODEL || process.env.OPENROUTER_MODEL || '~google/gemini-flash-latest';
+    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        'X-Title': 'Vercel Clone Visual QA',
+      },
+      signal: requestTimeoutSignal(),
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        max_tokens: Number(process.env.AI_VISION_MAX_TOKENS || 2000) || 2000,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: userPrompt },
+              { type: 'image_url', image_url: { url: `data:${mimeType};base64,${imageBase64}` } }
+            ]
+          }
+        ]
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`OpenRouter vision API error (${response.status}): ${errText}`);
+    }
+
+    const data: any = await response.json();
+    const content = data?.choices?.[0]?.message?.content;
+    const text = Array.isArray(content)
+      ? content.map((part: any) => part?.text || '').join('')
+      : content;
+    if (!text) {
+      throw new Error('OpenRouter vision returned an empty response');
+    }
+    return text;
+  }
+}
+
+class NemotronProvider implements LLMProvider {
+  readonly name = 'nemotron';
+  get model(): string { return process.env.NEMOTRON_MODEL || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'; }
+
+  async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
+    const apiKey = process.env.HARNESS_API_KEY || process.env.NEMOTRON_API_KEY;
+    if (!apiKey) {
+      throw new Error('HARNESS_API_KEY (or NEMOTRON_API_KEY) is not configured in environment variables');
+    }
+
+    const baseUrl = (process.env.NEMOTRON_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/+$/, '');
+    const model = process.env.NEMOTRON_MODEL || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
+
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`
+      },
+      signal: requestTimeoutSignal(),
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: Number(process.env.NEMOTRON_MAX_TOKENS || 16384) || 16384,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Nemotron API error (${response.status}): ${errText}`);
+    }
+
+    const data: any = await response.json();
+    const text = data?.choices?.[0]?.message?.content;
+    if (!text) {
+      throw new Error('Nemotron returned an empty response');
+    }
+    return text;
+  }
+}
+
 const PROVIDERS: Record<string, () => LLMProvider> = {
+  nemotron: () => new NemotronProvider(),
   gemini: () => new GeminiProvider(),
   openai: () => new OpenAIProvider(),
-  anthropic: () => new AnthropicProvider()
+  anthropic: () => new AnthropicProvider(),
+  openrouter: () => new OpenRouterProvider()
 };
 
 export function getLLMProvider(providerName?: string): LLMProvider {
@@ -253,6 +505,118 @@ export function getLLMProvider(providerName?: string): LLMProvider {
     throw new Error(`Unsupported AI provider "${key}". Available: ${Object.keys(PROVIDERS).join(', ')}`);
   }
   return factory();
+}
+
+const RETRIES = 3;
+const RETRY_DELAYS_MS = [2000, 5000, 10000];
+
+function extractHttpStatus(err: unknown): number | null {
+  const msg = err instanceof Error ? err.message : String(err);
+  const match = msg.match(/\((\d{3})\)/);
+  return match ? Number(match[1]) : null;
+}
+
+function isPermanentError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (msg.includes('is not configured')) return true;
+  const status = extractHttpStatus(err);
+  // 402 (credits) / 408 (timeout) / 429 (rate limit) won't fix themselves on
+  // retry within seconds — fall through to the next provider immediately.
+  return status === 400 || status === 401 || status === 402 || status === 403 || status === 404 || status === 408 || status === 429;
+}
+
+function getProviderChain(primaryOverride?: string): LLMProvider[] {
+  const primary = (primaryOverride || process.env.AI_PROVIDER || 'gemini').toLowerCase().trim();
+  const fallbacks = (process.env.AI_FALLBACK_PROVIDERS || 'nemotron,openrouter,openai,anthropic')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+
+  const orderedNames: string[] = [];
+  for (const name of [primary, ...fallbacks]) {
+    if (PROVIDERS[name] && !orderedNames.includes(name)) {
+      orderedNames.push(name);
+    }
+  }
+  return orderedNames.map((name) => PROVIDERS[name]());
+}
+
+async function generateJSONWithFallback(
+  systemPrompt: string,
+  userPrompt: string,
+  providerOverride?: string,
+  activity?: ActivityContext
+): Promise<{ rawOutput: string; providerName: string }> {
+  const chain = getProviderChain(providerOverride);
+  console.log(`[AI] Provider chain selected: ${chain.map((p) => p.name).join(' -> ')}`);
+  const failures: string[] = [];
+
+  for (let pi = 0; pi < chain.length; pi++) {
+    const provider = chain[pi];
+    const nextProvider = chain[pi + 1]?.name;
+    for (let attempt = 0; attempt < RETRIES; attempt++) {
+      if (attempt === 0) {
+        activity?.emit({
+          stage: pi === 0 ? 'generating' : 'generating',
+          type: 'model_selected',
+          status: 'running',
+          title: `Using ${provider.name} (${provider.model || provider.name})`,
+          detail: pi === 0 ? 'Primary model selected' : `Fallback model selected after ${chain[pi - 1].name}`,
+          provider: provider.name,
+          model: provider.model,
+        });
+      }
+      const attemptStartedAt = Date.now();
+      try {
+        const rawOutput = await provider.generateJSON(systemPrompt, userPrompt);
+        console.log(`[AI] Provider ${provider.name} succeeded (attempt ${attempt + 1})`);
+        activity?.emit({
+          stage: 'generating',
+          type: 'model_selected',
+          status: 'success',
+          title: `${provider.name} (${provider.model || provider.name}) responded`,
+          detail: `Attempt ${attempt + 1} succeeded`,
+          provider: provider.name,
+          model: provider.model,
+          durationMs: Date.now() - attemptStartedAt,
+        });
+        return { rawOutput, providerName: provider.name };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        if (isPermanentError(err) || attempt === RETRIES - 1) {
+          failures.push(`${provider.name}: ${message}`);
+          console.warn(`[AI Fallback] ${provider.name} failed (${message}); trying next provider...`);
+          activity?.emit({
+            stage: 'generating',
+            type: 'provider_fallback',
+            status: 'warning',
+            title: nextProvider ? `Falling back from ${provider.name} to ${nextProvider}` : `${provider.name} failed`,
+            detail: truncateDetail(message),
+            provider: provider.name,
+            model: provider.model,
+            durationMs: Date.now() - attemptStartedAt,
+          });
+          break;
+        }
+        const delayMs = RETRY_DELAYS_MS[attempt] ?? 5000;
+        console.warn(`[AI Retry] ${provider.name} attempt ${attempt + 1} failed; retrying in ${delayMs}ms...`);
+        activity?.emit({
+          stage: 'generating',
+          type: 'provider_retry',
+          status: 'warning',
+          title: `${provider.name} attempt ${attempt + 1} failed — retrying`,
+          detail: `${truncateDetail(message)} Retrying in ${delayMs / 1000}s…`,
+          provider: provider.name,
+          model: provider.model,
+        });
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+  }
+
+  throw new Error(
+    `All AI providers failed (${chain.map((p) => p.name).join(', ')}): ${failures.join(' | ') || 'no providers configured'}`
+  );
 }
 
 const BASE_PACKAGE_JSON = {
@@ -286,8 +650,13 @@ const BASE_TEMPLATE_FILES: Record<string, string> = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%233E2A20'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23FBF6EF' font-family='Georgia'>A</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI-generated website" />
     <title>AI Generated App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
@@ -306,7 +675,137 @@ export default defineConfig({
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {}
+    extend: {
+      colors: {
+        cream: '#FBF6EF',
+        sand: '#EFE3D3',
+        ink: '#1C1411',
+        coffee: {
+          DEFAULT: '#3E2A20',
+          50: '#F7F2ED',
+          100: '#EFE6DC',
+          200: '#DECDBD',
+          300: '#C6A98F',
+          400: '#A97F5F',
+          500: '#8A5A3B',
+          600: '#6B4226',
+          700: '#553420',
+          800: '#3E2A20',
+          900: '#241811'
+        },
+        brown: {
+          DEFAULT: '#3E2A20',
+          50: '#F7F2ED',
+          100: '#EFE6DC',
+          200: '#DECDBD',
+          300: '#C6A98F',
+          400: '#A97F5F',
+          500: '#8A5A3B',
+          600: '#6B4226',
+          700: '#553420',
+          800: '#3E2A20',
+          900: '#241811'
+        },
+        ocean: {
+          DEFAULT: '#2563EB',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          300: '#93C5FD',
+          400: '#60A5FA',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+          900: '#1E3A8A',
+          950: '#172554'
+        },
+        lagoon: {
+          DEFAULT: '#0D9488',
+          50: '#F0FDF9',
+          100: '#CCFBF1',
+          200: '#99F6E4',
+          300: '#5EEAD4',
+          400: '#2DD4BF',
+          500: '#14B8A6',
+          600: '#0D9488',
+          700: '#0F766E',
+          800: '#115E59',
+          900: '#134E4A',
+          950: '#042F2E'
+        },
+        grape: {
+          DEFAULT: '#7C3AED',
+          50: '#F5F3FF',
+          100: '#EDE9FE',
+          200: '#DDD6FE',
+          300: '#C4B5FD',
+          400: '#A78BFA',
+          500: '#8B5CF6',
+          600: '#7C3AED',
+          700: '#6D28D9',
+          800: '#5B21B6',
+          900: '#4C1D95',
+          950: '#2E1065'
+        },
+        blossom: {
+          DEFAULT: '#E11D48',
+          50: '#FFF1F2',
+          100: '#FFE4E6',
+          200: '#FECDD3',
+          300: '#FDA4AF',
+          400: '#FB7185',
+          500: '#F43F5E',
+          600: '#E11D48',
+          700: '#BE123C',
+          800: '#9F1239',
+          900: '#881337',
+          950: '#4C0519'
+        },
+        mint: {
+          DEFAULT: '#059669',
+          50: '#ECFDF5',
+          100: '#D1FAE5',
+          200: '#A7F3D0',
+          300: '#6EE7B7',
+          400: '#34D399',
+          500: '#10B981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065F46',
+          900: '#064E3B',
+          950: '#022C22'
+        },
+        sunset: {
+          DEFAULT: '#EA580C',
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
+          900: '#7C2D12',
+          950: '#431407'
+        }
+      },
+      backgroundImage: {
+        aurora: 'linear-gradient(120deg, #2563EB 0%, #7C3AED 45%, #DB2777 100%)',
+        'ocean-gradient': 'linear-gradient(135deg, #172554 0%, #1D4ED8 55%, #0D9488 100%)',
+        'sunset-gradient': 'linear-gradient(120deg, #F97316 0%, #F43F5E 55%, #8B5CF6 100%)',
+        'mint-gradient': 'linear-gradient(135deg, #022C22 0%, #059669 60%, #2DD4BF 100%)'
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Georgia', 'ui-serif', 'serif']
+      },
+      boxShadow: {
+        soft: '0 10px 40px -12px rgb(62 42 32 / 0.25)',
+        glow: '0 10px 40px -10px rgb(37 99 235 / 0.45)'
+      }
+    }
   },
   plugins: []
 };
@@ -332,6 +831,17 @@ createRoot(document.getElementById('root')!).render(
   'src/index.css': `@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  background-color: #FBF6EF;
+  color: #292524;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: #F59E0B;
+  color: #FFFFFF;
+}
 `,
   'tsconfig.json': `{
   "compilerOptions": {
@@ -359,7 +869,7 @@ You are working inside a pre-configured Vite + React 18 + TypeScript + Tailwind 
 Core config files (vite.config.ts, tailwind.config.js, postcss.config.js, src/main.tsx, src/index.css, package.json) already exist.
 Focus on generating clean, responsive, visually polished UI code in src/App.tsx and src/components/*.tsx (and update index.html title if helpful).
 
-You MUST respond with ONLY a valid JSON object using ONE of these two schemas:
+You MUST respond with ONLY a valid JSON object (no markdown code fences, no prose before or after) using ONE of these schemas:
 
 1) To inspect specific existing files before editing (only when modifying an existing project):
 {
@@ -367,7 +877,19 @@ You MUST respond with ONLY a valid JSON object using ONE of these two schemas:
   "paths": ["src/components/Navbar.tsx"]
 }
 
-2) To create or update files:
+2) To locate where a component, function, or type is defined and referenced:
+{
+  "action": "find_symbol",
+  "symbol": "PricingCard"
+}
+
+3) To inspect which files import or are imported by a file:
+{
+  "action": "related_files",
+  "path": "src/App.tsx"
+}
+
+4) To create or update files:
 {
   "action": "apply_changes",
   "summary": "Short 1-sentence description of what was built or updated",
@@ -382,44 +904,98 @@ Rules:
 - Use relative paths without leading slashes (e.g., "src/App.tsx", "src/components/Hero.tsx").
 - Do NOT overwrite vite.config.ts, tailwind.config.js, postcss.config.js, or package.json unless strictly necessary.
 - Ensure all imports exist and TypeScript types are valid so "vite build" succeeds cleanly.
-- Make the UI modern, responsive, and polished using Tailwind CSS utility classes and lucide-react icons.`;
+- Design tokens available in tailwind.config.js — use ONLY these custom colors plus default Tailwind palettes (stone, gray, amber with a shade number): cream (#FBF6EF, default page background), sand (#EFE3D3), ink (#1C1411), coffee/brown shades 50-900 (e.g. bg-coffee-900, text-coffee-800, bg-brown-700), ocean (bluish navy-blue scale, e.g. bg-ocean-600, text-ocean-900), lagoon (teal scale), grape (violet scale), blossom (rose/pink scale), mint (emerald scale), sunset (orange scale) — each scale has shades 50-950 plus a DEFAULT. Gradient background tokens: bg-aurora (blue→violet→pink), bg-ocean-gradient (navy→blue→teal), bg-sunset-gradient (orange→rose→violet), bg-mint-gradient (dark green→mint). Choose the palette by industry: tech/SaaS/fintech → ocean + grape; health/wellness/nature → lagoon + mint; beauty/food/fashion → blossom + sunset; premium/artisan → coffee/brown + amber. Use gradient tokens for hero backgrounds with white text (check contrast) and shadow-glow for highlighted cards. NEVER use bare color names without a shade (bg-amber, text-amber, hover:bg-amber are INVALID and render transparent) and never invent color names. Amber must always carry a shade: bg-amber-600, text-amber-600, etc.
+- Fonts: font-sans (Inter) is the default body font; use font-display (Georgia serif) for major section headings when an editorial feel fits.
+- Icons: import ONLY real lucide-react exports. Safe icons include: Coffee, Check, Star, Truck, ShieldCheck, ArrowRight, ArrowUpRight, Menu, X, ChevronDown, ChevronRight, Sparkles, Leaf, Clock, Award, Heart, Package, Flame, BarChart3, TrendingUp, Users, Zap, Sun, Moon. "CoffeeBean" does NOT exist — never use it or any icon you are unsure exists.
+- Images: NEVER reference image files or URLs (no /hero.jpg, no backgroundImage url(...), no unsplash/picsum links) — they will 404. Create visual richness with CSS only: layered gradients (bg-gradient-to-* or arbitrary values like bg-[radial-gradient(...)]), oversized translucent icon compositions, blurred color blobs, and subtle grid/line patterns.
+- Buttons & CTAs: always solid, visible token classes with a shade (e.g. bg-amber-600 hover:bg-amber-500 text-white, or bg-coffee-900 text-cream hover:bg-coffee-800) with px-6 py-3 rounded-full font-semibold and a hover transition + focus ring. Never leave a CTA transparent or text-only.
+- Layout standards: sticky navbar (sticky top-0 z-50 with backdrop blur and a translucent token background), a WORKING mobile menu using useState (Menu/X toggle, links hidden below md), alternate section backgrounds (white / cream / sand) with generous spacing (py-16 sm:py-24), cards with border + shadow-soft on a contrasting background, and footer link groups spaced with flex gap-x-6.
+- Pricing logic: keep pricing coherent — e.g. a weekly delivery of the same goods must not cost less per month than a monthly delivery; make feature lists match the price tier.
+- Visual & UX Design Standards:
+  - Craft a cohesive, production-grade SaaS/editorial aesthetic (deliberate color palette, crisp contrast, subtle gradients/borders, and generous whitespace).
+  - Use strong typographic hierarchy (clear display headings, balanced body copy, muted secondary labels) and responsive grids (sm:, md:, lg:).
+  - Split complex pages into clean, reusable components under src/components/*.tsx (e.g., Navbar.tsx, Hero.tsx, Features.tsx, Pricing.tsx, Footer.tsx).
+  - Use realistic, domain-specific copy, metrics, and labels—never use "Lorem ipsum" or generic placeholder text.
+  - Add polished micro-interactions (hover transitions, active tab/toggle states, focus rings) and crisp lucide-react icons.`;
 
 function extractJsonPayload(rawText: string): unknown {
   const trimmed = rawText.trim();
   const fencedMatch = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  const jsonString = fencedMatch ? fencedMatch[1] : trimmed;
-  return JSON.parse(jsonString);
+  if (fencedMatch) return JSON.parse(fencedMatch[1]);
+
+  // Fallback for models that wrap JSON in fences but add prose around it,
+  // or omit the closing fence: parse the outermost { ... } span.
+  const firstBrace = trimmed.indexOf('{');
+  const lastBrace = trimmed.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    try {
+      return JSON.parse(trimmed.slice(firstBrace, lastBrace + 1));
+    } catch {
+      // fall through to the strict parse below for a clearer error
+    }
+  }
+  return JSON.parse(trimmed);
 }
 
 function normalizePath(filePath: string): string {
-  return filePath.replace(/^\/+/, '').replace(/\\/g, '/').trim();
+  // Resolve '.'/'..' segments and drop leading slashes so generated paths
+  // can never escape the project root (e.g. '../../etc/passwd').
+  const parts: string[] = [];
+  for (const part of filePath.trim().replace(/\\/g, '/').split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') {
+      parts.pop();
+      continue;
+    }
+    parts.push(part);
+  }
+  return parts.join('/');
 }
 
-const MAX_TOOL_STEPS = 3;
+// Inspection steps plus the final apply step: read/find/related may need
+// several rounds before apply_changes, so budget reads + one apply.
+const MAX_TOOL_STEPS = 6;
 
 export async function generateReactSite(
   prompt: string,
   existingFiles: GeneratedFile[] = [],
-  providerOverride?: string
+  providerOverride?: string,
+  activity?: ActivityContext
 ): Promise<AIGenerationResult> {
-  const provider = getLLMProvider(providerOverride);
-
   const existingFileMap = new Map<string, string>();
   for (const f of existingFiles) {
     existingFileMap.set(normalizePath(f.path), f.content);
   }
 
+  // Analyze once per generation; inspection steps reuse this intel map.
+  const intelMap = existingFiles.length > 0 ? analyzeProjectFiles(existingFiles) : undefined;
+
   let userPrompt = `User request:\n${prompt}`;
   if (existingFiles.length > 0) {
-    // Selective Context: send only file paths first instead of dumping every file's content
-    const fileTree = Array.from(existingFileMap.keys()).sort().join('\n');
-    userPrompt = `Existing project file tree:\n${fileTree}\n\nFollow-up change request:\n${prompt}\n\nUse "read_files" if you need to inspect specific files, or directly return "apply_changes" with only the modified/new files.`;
+    // Selective Context + Code Intelligence: send compact AST repo_map instead of full file contents
+    const repoMap = buildRepoMap(existingFiles, 6000, prompt, intelMap);
+    userPrompt = `Existing project repo_map (files, AST definitions, resolved imports):\n${repoMap}\n\nFollow-up change request:\n${prompt}\n\nUse "read_files", "find_symbol", or "related_files" if you need more context, or directly return "apply_changes" with only the modified/new files.`;
   }
 
   let finalChanges: z.infer<typeof applyChangesActionSchema> | null = null;
+  let usedProvider = providerOverride || process.env.AI_PROVIDER || 'gemini';
 
   for (let step = 0; step < MAX_TOOL_STEPS; step++) {
-    const rawOutput = await provider.generateJSON(SYSTEM_PROMPT, userPrompt);
+    activity?.emit({
+      stage: 'planning',
+      type: 'thinking',
+      status: 'running',
+      title: `Step ${step + 1}: thinking`,
+      detail: step === 0 ? truncateDetail(prompt, 160) : 'Deciding the next tool call…',
+      provider: usedProvider,
+    });
+    const { rawOutput, providerName } = await generateJSONWithFallback(
+      SYSTEM_PROMPT,
+      userPrompt,
+      providerOverride,
+      activity
+    );
+    usedProvider = providerName;
     const parsed = aiActionSchema.parse(extractJsonPayload(rawOutput));
 
     if ('action' in parsed && parsed.action === 'read_files') {
@@ -433,12 +1009,60 @@ export async function generateReactSite(
         })
         .join('\n\n');
 
-      console.log(`[AI Selective Context] Step ${step + 1}: loaded ${parsed.paths.join(', ')}`);
+      console.log(`[AI CodeIntel] Step ${step + 1}: read_files ${parsed.paths.join(', ')}`);
+      activity?.emit({
+        stage: 'planning',
+        type: 'tool_call',
+        status: 'success',
+        title: `Reading ${parsed.paths.length} file(s)`,
+        detail: parsed.paths.map((p) => normalizePath(p)).join(', '),
+        file: normalizePath(parsed.paths[0]),
+        provider: usedProvider,
+      });
       userPrompt += `\n\nRequested file contents:\n${requestedContents}\n\nNow return "apply_changes" with only the modified or newly created files.`;
       continue;
     }
 
+    if ('action' in parsed && parsed.action === 'find_symbol') {
+      const symbolResult = findSymbolInFiles(existingFiles, parsed.symbol, intelMap);
+      console.log(`[AI CodeIntel] Step ${step + 1}: find_symbol ${parsed.symbol}`);
+      activity?.emit({
+        stage: 'planning',
+        type: 'tool_call',
+        status: 'success',
+        title: `Searching for symbol "${parsed.symbol}"`,
+        detail: 'Code intelligence lookup',
+        provider: usedProvider,
+      });
+      userPrompt += `\n\nSymbol lookup result:\n${symbolResult}\n\nContinue inspecting or return "apply_changes".`;
+      continue;
+    }
+
+    if ('action' in parsed && parsed.action === 'related_files') {
+      const relatedResult = getRelatedFiles(existingFiles, normalizePath(parsed.path), intelMap);
+      console.log(`[AI CodeIntel] Step ${step + 1}: related_files ${parsed.path}`);
+      activity?.emit({
+        stage: 'planning',
+        type: 'tool_call',
+        status: 'success',
+        title: `Finding files related to ${normalizePath(parsed.path)}`,
+        detail: 'Dependency graph lookup',
+        file: normalizePath(parsed.path),
+        provider: usedProvider,
+      });
+      userPrompt += `\n\nDependency graph result:\n${relatedResult}\n\nContinue inspecting or return "apply_changes".`;
+      continue;
+    }
+
     finalChanges = parsed as z.infer<typeof applyChangesActionSchema>;
+    activity?.emit({
+      stage: 'coding',
+      type: 'thinking',
+      status: 'success',
+      title: 'Plan ready — writing code',
+      detail: truncateDetail(finalChanges.summary, 200),
+      provider: usedProvider,
+    });
     break;
   }
 
@@ -462,7 +1086,18 @@ export async function generateReactSite(
   for (const file of finalChanges.files) {
     const cleanPath = normalizePath(file.path);
     if (cleanPath === 'package.json') continue; // Protect base package.json structure
+    const isModified =
+      existingFileMap.has(cleanPath) || (existingFiles.length === 0 && cleanPath in BASE_TEMPLATE_FILES);
     fileMap.set(cleanPath, file.content);
+    activity?.emit({
+      stage: 'coding',
+      type: isModified ? 'file_modified' : 'file_created',
+      status: 'success',
+      title: isModified ? `Modified ${cleanPath}` : `Created ${cleanPath}`,
+      detail: `${file.content.length.toLocaleString()} chars`,
+      file: cleanPath,
+      provider: usedProvider,
+    });
   }
 
   // Build merged package.json (preserving base packages + adding any new AI dependencies)
@@ -489,6 +1124,110 @@ export async function generateReactSite(
   return {
     files: mergedFiles,
     summary: finalChanges.summary,
-    provider: provider.name
+    provider: usedProvider
   };
+}
+
+export async function fixBuildErrorWithAI(
+  errorLog: string,
+  existingFiles: GeneratedFile[],
+  providerOverride?: string,
+  activity?: ActivityContext
+): Promise<AIGenerationResult> {
+  const fixPrompt = `The Vite / TypeScript build failed with the following error:\n\n${errorLog}\n\nInspect only the relevant broken file(s) using "read_files" and fix the error so "vite build" succeeds.`;
+  return generateReactSite(fixPrompt, existingFiles, providerOverride, activity);
+}
+
+export type VisualCritique = z.infer<typeof visualCritiqueSchema>;
+
+// Keep static for prompt caching, like SYSTEM_PROMPT.
+const VISUAL_CRITIQUE_SYSTEM_PROMPT = `You are an expert UI/UX design reviewer for production websites.
+You will receive a screenshot of a generated website and the user's original request.
+Evaluate ONLY what is visible in the screenshot: visual hierarchy, color palette and background usage,
+contrast/readability, spacing and alignment, typography, button/card styling, hero composition,
+overall polish, and whether it looks like a generic placeholder or a production-grade design.
+Score 0-10 (9-10 production-polished, 7-8 good with minor flaws, 5-6 usable but basic/generic,
+3-4 broken/invisible elements, 0-2 unusable). Be specific: name the exact element with each issue.
+You MUST respond with ONLY a valid JSON object (no markdown fences, no prose):
+{"score": <number 0-10>, "summary": "<1-2 sentences>", "issues": [{"severity": "high|medium|low", "element": "<section/element>", "problem": "<what is wrong visually>", "fix": "<concrete change>"}], "strengths": ["<string>"]}`;
+
+export async function critiqueDesignWithVision(
+  imageBase64: string,
+  mimeType: string,
+  userPrompt: string,
+  activity?: ActivityContext
+): Promise<VisualCritique> {
+  const chain = getProviderChain().filter((p) => typeof p.generateJSONWithImage === 'function');
+  if (chain.length === 0) {
+    throw new Error('No vision-capable provider configured for visual critique');
+  }
+  console.log(`[VisualQA] Vision provider chain: ${chain.map((p) => p.name).join(' -> ')}`);
+  const failures: string[] = [];
+
+  for (const provider of chain) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const rawOutput = await provider.generateJSONWithImage!(
+          VISUAL_CRITIQUE_SYSTEM_PROMPT,
+          userPrompt,
+          imageBase64,
+          mimeType
+        );
+        const critique = visualCritiqueSchema.parse(extractJsonPayload(rawOutput));
+        console.log(
+          `[VisualQA] ${provider.name} scored design ${critique.score}/10 (${critique.issues.length} issues)`
+        );
+        activity?.emit({
+          stage: 'visual_qa',
+          type: 'critique_scored',
+          status: critique.score >= 7 ? 'success' : 'warning',
+          title: `Visual QA score: ${critique.score}/10`,
+          detail: `${truncateDetail(critique.summary, 200)} (${critique.issues.length} issue(s))`,
+          provider: provider.name,
+          model: provider.model,
+        });
+        return critique;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        if (isPermanentError(err) || attempt === 1) {
+          failures.push(`${provider.name}: ${message}`);
+          console.warn(`[VisualQA Fallback] ${provider.name} critique failed (${message}); trying next provider...`);
+          break;
+        }
+        console.warn(`[VisualQA Retry] ${provider.name} critique attempt ${attempt + 1} failed; retrying...`);
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+  }
+
+  throw new Error(
+    `Visual critique failed (${chain.map((p) => p.name).join(', ')}): ${failures.join(' | ')}`
+  );
+}
+
+export async function fixDesignWithAI(
+  critique: VisualCritique,
+  existingFiles: GeneratedFile[],
+  providerOverride?: string,
+  originalPrompt?: string,
+  activity?: ActivityContext
+): Promise<AIGenerationResult> {
+  const issuesText =
+    critique.issues.length > 0
+      ? critique.issues
+          .map((i, idx) => `${idx + 1}. [${i.severity}] ${i.element}: ${i.problem} -> Fix: ${i.fix}`)
+          .join('\n')
+      : '- General polish: improve spacing, contrast, and visual hierarchy.';
+  const brandGuard = originalPrompt
+    ? `\nOriginal user request (preserve brand/product names and facts from it EXACTLY — do not rename the brand): ${originalPrompt}\n`
+    : '';
+  const prompt = `A visual design review of a screenshot of this website scored it ${critique.score}/10.\nReview summary: ${critique.summary}\nIssues found:\n${issuesText}${brandGuard}\nFix ONLY these visual/design issues. Preserve the existing content, structure, routes, and functionality unless an issue requires changing them. Keep all imports valid so "vite build" still succeeds.`;
+  activity?.emit({
+    stage: 'fixing_design',
+    type: 'thinking',
+    status: 'running',
+    title: 'Applying visual design fixes',
+    detail: `${critique.issues.length} issue(s) to fix from the ${critique.score}/10 critique`,
+  });
+  return generateReactSite(prompt, existingFiles, providerOverride, activity);
 }

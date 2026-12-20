@@ -28,10 +28,12 @@ FROM node:20-alpine AS runner
 WORKDIR /usr/src/app
 
 # Install dependencies required for Prisma runtime and Docker CLI
-RUN apk add --no-cache openssl curl docker-cli
+# chromium: headless browser for Visual QA screenshots (puppeteer-core)
+RUN apk add --no-cache openssl curl docker-cli chromium
 
 # Set environment variable to production
 ENV NODE_ENV=production
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Copy package files
 COPY package*.json ./
