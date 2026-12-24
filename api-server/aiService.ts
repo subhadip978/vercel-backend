@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { z } from 'zod';
 import { analyzeProjectFiles, buildRepoMap, findSymbolInFiles, getRelatedFiles } from './codeIntel';
 import { ActivityContext, truncateDetail } from './agentActivity';
+import { buildPalettePromptBlock, selectPalette } from './paletteLibrary';
 
 export interface GeneratedFile {
   path: string;
@@ -12,6 +13,7 @@ export interface AIGenerationResult {
   files: GeneratedFile[];
   summary: string;
   provider: string;
+  palette?: { id: string; name: string };
 }
 
 /**
@@ -139,7 +141,7 @@ async function getOrCreateGeminiCache(
 
 class GeminiProvider implements LLMProvider {
   readonly name = 'gemini';
-  get model(): string { return process.env.GEMINI_MODEL || 'gemini-2.5-flash'; }
+  get model(): string { return process.env.GEMINI_MODEL || 'gemini-4-hydrogen'; }
 
   async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -147,7 +149,7 @@ class GeminiProvider implements LLMProvider {
       throw new Error('GEMINI_API_KEY is not configured in environment variables');
     }
 
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
     const cachedContentName = await getOrCreateGeminiCache(apiKey, model, systemPrompt);
@@ -202,7 +204,7 @@ class GeminiProvider implements LLMProvider {
       throw new Error('GEMINI_API_KEY is not configured in environment variables');
     }
 
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
     const response = await fetch(url, {
       method: 'POST',
@@ -789,13 +791,73 @@ export default {
           800: '#9A3412',
           900: '#7C2D12',
           950: '#431407'
+        },
+        midnight: {
+          DEFAULT: '#3C52D9',
+          50: '#EAEDFF',
+          100: '#C4CBF5',
+          200: '#A5B0E8',
+          300: '#3C52D9',
+          400: '#334679',
+          500: '#263466',
+          600: '#1B275A',
+          700: '#162561',
+          800: '#0C1838',
+          900: '#080D27',
+          950: '#05091D'
+        },
+        electric: {
+          DEFAULT: '#2EF2FF',
+          50: '#E0FEFF',
+          100: '#B8FBFF',
+          200: '#7DF7FF',
+          300: '#2EF2FF',
+          400: '#0FD5F2',
+          500: '#06B6D4',
+          600: '#0891B2',
+          700: '#0E7490',
+          800: '#155E75',
+          900: '#164E63',
+          950: '#083344'
+        },
+        limepop: {
+          DEFAULT: '#C8EA80',
+          50: '#F7FEEB',
+          100: '#ECFCCB',
+          200: '#D9F99D',
+          300: '#C8EA80',
+          400: '#A3D94E',
+          500: '#84CC16',
+          600: '#65A30D',
+          700: '#4D7C0F',
+          800: '#3F6212',
+          900: '#365314',
+          950: '#1A2E05'
+        },
+        flare: {
+          DEFAULT: '#FF98E2',
+          50: '#FFF1F7',
+          100: '#FFE4F5',
+          200: '#FFC7EA',
+          300: '#FF98E2',
+          400: '#F472B6',
+          500: '#EC4899',
+          600: '#DB2777',
+          700: '#BE185D',
+          800: '#9D174D',
+          900: '#831843',
+          950: '#500724'
         }
       },
       backgroundImage: {
         aurora: 'linear-gradient(120deg, #2563EB 0%, #7C3AED 45%, #DB2777 100%)',
         'ocean-gradient': 'linear-gradient(135deg, #172554 0%, #1D4ED8 55%, #0D9488 100%)',
         'sunset-gradient': 'linear-gradient(120deg, #F97316 0%, #F43F5E 55%, #8B5CF6 100%)',
-        'mint-gradient': 'linear-gradient(135deg, #022C22 0%, #059669 60%, #2DD4BF 100%)'
+        'mint-gradient': 'linear-gradient(135deg, #022C22 0%, #059669 60%, #2DD4BF 100%)',
+        'midnight-glow': 'linear-gradient(135deg, #080D27 0%, #0C1838 45%, #1B275A 100%)',
+        'electric-gradient': 'linear-gradient(120deg, #3C52D9 0%, #2EF2FF 100%)',
+        'brainwave-conic': 'conic-gradient(from 225deg, #FFC876, #79FFF7, #9F53FF, #FF98E2, #FFC876)',
+        'sky-gradient': 'linear-gradient(120deg, #5724FF 0%, #4FB7DD 100%)'
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -803,7 +865,9 @@ export default {
       },
       boxShadow: {
         soft: '0 10px 40px -12px rgb(62 42 32 / 0.25)',
-        glow: '0 10px 40px -10px rgb(37 99 235 / 0.45)'
+        glow: '0 10px 40px -10px rgb(37 99 235 / 0.45)',
+        'glow-electric': '0 0 40px -10px rgb(46 242 255 / 0.45)',
+        'inset-highlight': 'inset 0 3px 6px rgb(25 89 173 / 0.55), 0 16px 24px rgb(0 0 0 / 0.25)'
       }
     }
   },
@@ -904,12 +968,12 @@ Rules:
 - Use relative paths without leading slashes (e.g., "src/App.tsx", "src/components/Hero.tsx").
 - Do NOT overwrite vite.config.ts, tailwind.config.js, postcss.config.js, or package.json unless strictly necessary.
 - Ensure all imports exist and TypeScript types are valid so "vite build" succeeds cleanly.
-- Design tokens available in tailwind.config.js — use ONLY these custom colors plus default Tailwind palettes (stone, gray, amber with a shade number): cream (#FBF6EF, default page background), sand (#EFE3D3), ink (#1C1411), coffee/brown shades 50-900 (e.g. bg-coffee-900, text-coffee-800, bg-brown-700), ocean (bluish navy-blue scale, e.g. bg-ocean-600, text-ocean-900), lagoon (teal scale), grape (violet scale), blossom (rose/pink scale), mint (emerald scale), sunset (orange scale) — each scale has shades 50-950 plus a DEFAULT. Gradient background tokens: bg-aurora (blue→violet→pink), bg-ocean-gradient (navy→blue→teal), bg-sunset-gradient (orange→rose→violet), bg-mint-gradient (dark green→mint). Choose the palette by industry: tech/SaaS/fintech → ocean + grape; health/wellness/nature → lagoon + mint; beauty/food/fashion → blossom + sunset; premium/artisan → coffee/brown + amber. Use gradient tokens for hero backgrounds with white text (check contrast) and shadow-glow for highlighted cards. NEVER use bare color names without a shade (bg-amber, text-amber, hover:bg-amber are INVALID and render transparent) and never invent color names. Amber must always carry a shade: bg-amber-600, text-amber-600, etc.
+- Design tokens available in tailwind.config.js — use ONLY these custom colors plus default Tailwind palettes (stone, gray, amber with a shade number): cream (#FBF6EF, default page background), sand (#EFE3D3), ink (#1C1411), coffee/brown shades 50-900 (e.g. bg-coffee-900, text-coffee-800, bg-brown-700), ocean (bluish navy-blue scale, e.g. bg-ocean-600, text-ocean-900), lagoon (teal scale), grape (violet scale), blossom (rose/pink scale), mint (emerald scale), sunset (orange scale), midnight (deep-navy scale: midnight-900 #080D27 page background, midnight-800 #0C1838, midnight-600 #1B275A, midnight-300 #3C52D9 royal primary, midnight-100 #C4CBF5 and midnight-50 #EAEDFF lavender-white text), electric (cyan pop scale: electric-300 #2EF2FF), limepop (lime scale: limepop-300 #C8EA80), flare (pink scale: flare-300 #FF98E2) — each scale has shades 50-950 plus a DEFAULT. Gradient background tokens: bg-aurora (blue→violet→pink), bg-ocean-gradient (navy→blue→teal), bg-sunset-gradient (orange→rose→violet), bg-mint-gradient (dark green→mint), bg-midnight-glow (layered deep-navy), bg-electric-gradient (royal→electric cyan, for CTAs and gradient borders), bg-brainwave-conic (rainbow conic celebration ring), bg-sky-gradient (electric violet→sky). Choose the palette by industry: premium dark SaaS/fintech/AI → midnight + electric + limepop; futuristic AI → midnight + grape + flare; health/wellness/nature → lagoon + mint; beauty/food/fashion → blossom + sunset; premium/artisan → coffee/brown + amber. JS-Mastery-style depth techniques for dark palettes: large blurred glow orbs behind hero/product (absolute rounded-full bg-electric-300/20 blur-[120px] style divs), layered gradient card surfaces instead of flat color, inset top-edge highlights (shadow-inset-highlight), gradient-border buttons (p-[1.5px] gradient wrapper with dark inner), and an electric glow line on hover. Use gradient tokens for hero backgrounds with white text (check contrast) and shadow-glow for highlighted cards. NEVER use bare color names without a shade (bg-amber, text-amber, hover:bg-amber are INVALID and render transparent) and never invent color names. Amber must always carry a shade: bg-amber-600, text-amber-600, etc.
 - Fonts: font-sans (Inter) is the default body font; use font-display (Georgia serif) for major section headings when an editorial feel fits.
 - Icons: import ONLY real lucide-react exports. Safe icons include: Coffee, Check, Star, Truck, ShieldCheck, ArrowRight, ArrowUpRight, Menu, X, ChevronDown, ChevronRight, Sparkles, Leaf, Clock, Award, Heart, Package, Flame, BarChart3, TrendingUp, Users, Zap, Sun, Moon. "CoffeeBean" does NOT exist — never use it or any icon you are unsure exists.
 - Images: NEVER reference image files or URLs (no /hero.jpg, no backgroundImage url(...), no unsplash/picsum links) — they will 404. Create visual richness with CSS only: layered gradients (bg-gradient-to-* or arbitrary values like bg-[radial-gradient(...)]), oversized translucent icon compositions, blurred color blobs, and subtle grid/line patterns.
 - Buttons & CTAs: always solid, visible token classes with a shade (e.g. bg-amber-600 hover:bg-amber-500 text-white, or bg-coffee-900 text-cream hover:bg-coffee-800) with px-6 py-3 rounded-full font-semibold and a hover transition + focus ring. Never leave a CTA transparent or text-only.
-- Layout standards: sticky navbar (sticky top-0 z-50 with backdrop blur and a translucent token background), a WORKING mobile menu using useState (Menu/X toggle, links hidden below md), alternate section backgrounds (white / cream / sand) with generous spacing (py-16 sm:py-24), cards with border + shadow-soft on a contrasting background, and footer link groups spaced with flex gap-x-6.
+- Layout standards: sticky navbar (sticky top-0 z-50 with backdrop blur and a translucent token background), a WORKING mobile menu using useState (Menu/X toggle, links hidden below md), alternate section backgrounds (white / cream / sand for light palettes; midnight-900 / midnight-800 / midnight-950 layered gradients for dark palettes) with generous spacing (py-16 sm:py-24), cards with border + shadow-soft (light) or shadow-inset-highlight (dark) on a contrasting background, and footer link groups spaced with flex gap-x-6.
 - Pricing logic: keep pricing coherent — e.g. a weekly delivery of the same goods must not cost less per month than a monthly delivery; make feature lists match the price tier.
 - Visual & UX Design Standards:
   - Craft a cohesive, production-grade SaaS/editorial aesthetic (deliberate color palette, crisp contrast, subtle gradients/borders, and generous whitespace).
@@ -979,6 +1043,21 @@ export async function generateReactSite(
 
   let finalChanges: z.infer<typeof applyChangesActionSchema> | null = null;
   let usedProvider = providerOverride || process.env.AI_PROVIDER || 'gemini';
+
+  // Deterministic palette selection (locked block injected into the prompt —
+  // the LLM must follow it instead of inventing colors).
+  const paletteSelection = selectPalette(prompt);
+  userPrompt += `\n\n${buildPalettePromptBlock(paletteSelection.palette)}`;
+  activity?.emit({
+    stage: 'planning',
+    type: 'tool_call',
+    status: 'success',
+    title: `Researching design references — ${paletteSelection.palette.name} palette selected`,
+    detail:
+      paletteSelection.score > 0
+        ? `Matched keywords: ${paletteSelection.matchedKeywords.join(', ')}`
+        : 'Default palette (no keyword match)',
+  });
 
   for (let step = 0; step < MAX_TOOL_STEPS; step++) {
     activity?.emit({
@@ -1124,7 +1203,8 @@ export async function generateReactSite(
   return {
     files: mergedFiles,
     summary: finalChanges.summary,
-    provider: usedProvider
+    provider: usedProvider,
+    palette: { id: paletteSelection.palette.id, name: paletteSelection.palette.name },
   };
 }
 

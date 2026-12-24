@@ -37,7 +37,7 @@ services:
       - HARNESS_API_KEY=${HARNESS_API_KEY:-}
       - NEMOTRON_MODEL=${NEMOTRON_MODEL:-nvidia/nemotron-3-nano-omni-30b-a3b-reasoning}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}

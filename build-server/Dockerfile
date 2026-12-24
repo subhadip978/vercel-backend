@@ -1,5 +1,5 @@
 # Stage 1: Build the runner script
-FROM node:20-bullseye-slim AS builder
+FROM node:20-bookworm-slim AS builder
 
 WORKDIR /usr/src/app
 
@@ -8,13 +8,14 @@ RUN npm ci
 
 COPY tsconfig.json ./
 COPY script.ts ./
+COPY src/ ./src/
 
 # Compile script.ts to dist/script.js
 RUN npm run build
 
 
 # Stage 2: Final Runner Environment
-FROM node:20-bullseye-slim AS runner
+FROM node:20-bookworm-slim AS runner
 
 # Install git and docker (required to clone the user repositories and build images)
 RUN apt-get update && apt-get install -y git docker.io && rm -rf /var/lib/apt/lists/*
