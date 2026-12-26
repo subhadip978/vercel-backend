@@ -302,10 +302,14 @@ app.get('/internal/projects/:id/secrets', async (req: Request, res: Response) =>
 
 import { critiqueDesignWithVision, fixBuildErrorWithAI, fixDesignWithAI, generateReactSite, VisualCritique } from './aiService';
 import { capturePageScreenshots } from './screenshotService';
-import { auditPaletteAdherence, getPaletteById } from './paletteLibrary';
 import { getSandboxProvider } from './sandboxService';
+import { designIntelligenceRouter } from './designIntelligence/routes';
+import { aiRateLimiter, authRouter, requireAuth } from './auth';
 
-app.post('/ai/generate', async (req: Request, res: Response) => {
+app.use('/api/auth', authRouter);
+app.use('/api/design-intelligence', designIntelligenceRouter);
+
+app.post('/ai/generate', requireAuth, aiRateLimiter(10, 60_000), async (req: Request, res: Response) => {
   const schema = z.object({
     prompt: z.string().min(3),
     projectId: z.string().optional(),
@@ -402,35 +406,8 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
         const maxFixes = Number.isNaN(parsedMaxFixes) ? 1 : Math.max(0, parsedMaxFixes);
         const critiquePrompt = `Original user request: ${prompt}\n\nCritique the attached screenshot of the generated website against this request.`;
 
-        // Deterministic palette adherence audit (cheap, no LLM call)
-        let paletteAudit: ReturnType<typeof auditPaletteAdherence> | undefined;
-        if (result.palette) {
-          const paletteDef = getPaletteById(result.palette.id);
-          if (paletteDef) {
-            paletteAudit = auditPaletteAdherence(finalFiles, paletteDef);
-            activity?.emit({
-              stage: 'visual_qa',
-              type: 'tool_call',
-              status: paletteAudit.adherence >= 0.8 ? 'success' : 'warning',
-              title: `Palette adherence ${Math.round(paletteAudit.adherence * 100)}% (${paletteDef.name})`,
-              detail:
-                paletteAudit.offHues.length > 0
-                  ? `Off-palette hues: ${paletteAudit.offHues.join(', ')}`
-                  : 'All color classes match the selected palette',
-            });
-          }
-        }
-
         const firstShots = await capturePageScreenshots(finalFiles, activity);
         let critique = await critiqueDesignWithVision(firstShots.desktopJpegBase64, 'image/jpeg', critiquePrompt, activity);
-        if (paletteAudit && paletteAudit.adherence < 0.8 && result.palette) {
-          critique.issues.unshift({
-            severity: 'medium',
-            element: 'Color palette adherence',
-            problem: `Only ${Math.round(paletteAudit.adherence * 100)}% of color classes follow the selected ${result.palette.name} palette${paletteAudit.offHues.length ? ` (off-palette hues: ${paletteAudit.offHues.join(', ')})` : ''}.`,
-            fix: `Replace off-palette color classes with tokens from the ${result.palette.name} palette.`,
-          });
-        }
         const initialScore = critique.score;
         let bestScore = critique.score;
         let attempts = 0;
@@ -461,7 +438,6 @@ app.post('/ai/generate', async (req: Request, res: Response) => {
           summary: critique.summary,
           issues: critique.issues,
           paletteName: result.palette?.name,
-          paletteAdherence: paletteAudit?.adherence,
         };
       } catch (err) {
         console.warn('[VisualQA] Skipping visual QA, saving files unverified:', (err as Error).message);

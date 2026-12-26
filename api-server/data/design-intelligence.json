@@ -1,0 +1,3903 @@
+[
+  {
+    "id": "di_visual_dna_a96dd65d2321",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "visual_dna",
+    "category": "palette_typography",
+    "metadata": {
+      "theme": "dark",
+      "semanticColors": [
+        {
+          "original": "rgb(145, 141, 141)",
+          "normalizedHex": "#918D8D",
+          "normalizedRgba": "rgba(145, 141, 141, 1)",
+          "alpha": 1,
+          "role": "accent",
+          "frequency": 73,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(145, 141, 141)",
+          "normalizedHex": "#918D8D",
+          "normalizedRgba": "rgba(145, 141, 141, 1)",
+          "alpha": 1,
+          "role": "secondary_text",
+          "frequency": 22,
+          "elements": [
+            "p"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(255, 255, 255)",
+          "normalizedHex": "#FFFFFF",
+          "normalizedRgba": "rgba(255, 255, 255, 1)",
+          "alpha": 1,
+          "role": "accent",
+          "frequency": 12,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(255, 255, 255)",
+          "normalizedHex": "#FFFFFF",
+          "normalizedRgba": "rgba(255, 255, 255, 1)",
+          "alpha": 1,
+          "role": "primary_button_text",
+          "frequency": 11,
+          "elements": [
+            "button",
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(255, 255, 255)",
+          "normalizedHex": "#FFFFFF",
+          "normalizedRgba": "rgba(255, 255, 255, 1)",
+          "alpha": 1,
+          "role": "primary_button_background",
+          "frequency": 5,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(0, 0, 0)",
+          "normalizedHex": "#000000",
+          "normalizedRgba": "rgba(0, 0, 0, 1)",
+          "alpha": 1,
+          "role": "primary_button_text",
+          "frequency": 5,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgba(253, 252, 252, 0.16)",
+          "normalizedHex": "#FDFCFC29",
+          "normalizedRgba": "rgba(253, 252, 252, 0.16)",
+          "alpha": 0.16,
+          "role": "primary_button_background",
+          "frequency": 3,
+          "elements": [
+            "a",
+            "button"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(183, 180, 180)",
+          "normalizedHex": "#B7B4B4",
+          "normalizedRgba": "rgba(183, 180, 180, 1)",
+          "alpha": 1,
+          "role": "secondary_text",
+          "frequency": 2,
+          "elements": [
+            "p"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(145, 141, 141)",
+          "normalizedHex": "#918D8D",
+          "normalizedRgba": "rgba(145, 141, 141, 1)",
+          "alpha": 1,
+          "role": "primary_button_text",
+          "frequency": 2,
+          "elements": [
+            "button"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(0, 0, 0)",
+          "normalizedHex": "#000000",
+          "normalizedRgba": "rgba(0, 0, 0, 1)",
+          "alpha": 1,
+          "role": "page_background",
+          "frequency": 1,
+          "elements": [
+            "body"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "directly_observed",
+          "confidence": 0.95
+        },
+        {
+          "original": "rgb(255, 255, 255)",
+          "normalizedHex": "#FFFFFF",
+          "normalizedRgba": "rgba(255, 255, 255, 1)",
+          "alpha": 1,
+          "role": "primary_text",
+          "frequency": 1,
+          "elements": [
+            "body"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "directly_observed",
+          "confidence": 0.95
+        },
+        {
+          "original": "rgba(253, 252, 252, 0.16)",
+          "normalizedHex": "#FDFCFC29",
+          "normalizedRgba": "rgba(253, 252, 252, 0.16)",
+          "alpha": 0.16,
+          "role": "border",
+          "frequency": 1,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(255, 255, 255)",
+          "normalizedHex": "#FFFFFF",
+          "normalizedRgba": "rgba(255, 255, 255, 1)",
+          "alpha": 1,
+          "role": "secondary_text",
+          "frequency": 1,
+          "elements": [
+            "p"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        },
+        {
+          "original": "rgb(108, 239, 206)",
+          "normalizedHex": "#6CEFCE",
+          "normalizedRgba": "rgba(108, 239, 206, 1)",
+          "alpha": 1,
+          "role": "accent",
+          "frequency": 1,
+          "elements": [
+            "a"
+          ],
+          "viewport": "desktop",
+          "source": "computed_css",
+          "reliability": "derived",
+          "confidence": 0.8
+        }
+      ],
+      "colorPalettes": [
+        "#918D8D",
+        "#918D8D",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#000000",
+        "#FDFCFC29",
+        "#B7B4B4",
+        "#918D8D",
+        "#000000",
+        "#FFFFFF",
+        "#FDFCFC29",
+        "#FFFFFF",
+        "#6CEFCE"
+      ],
+      "typography": {
+        "fontFamilies": [
+          "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+        ],
+        "headingFont": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFont": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+      },
+      "fontHierarchy": [
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "textAlign": "left",
+          "maxWidth": "75px",
+          "approxLines": 2,
+          "count": 4,
+          "sections": [
+            "header"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "textAlign": "center",
+          "maxWidth": "183px",
+          "approxLines": 1,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h1",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "60px",
+          "fontWeight": "500",
+          "lineHeight": "66px",
+          "letterSpacing": "-1.2px",
+          "textAlign": "center",
+          "maxWidth": "1344px",
+          "approxLines": 4,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": "27.5px",
+          "letterSpacing": "0.08px",
+          "textAlign": "center",
+          "maxWidth": "1792px",
+          "approxLines": 4,
+          "count": 6,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "300px",
+          "approxLines": 4,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "52px",
+          "fontWeight": "500",
+          "lineHeight": "57.2px",
+          "letterSpacing": "-1.04px",
+          "textAlign": "center",
+          "maxWidth": "896px",
+          "approxLines": 3,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "500",
+          "lineHeight": "27.5px",
+          "letterSpacing": "0.08px",
+          "textAlign": "start",
+          "maxWidth": "576px",
+          "approxLines": 1,
+          "count": 4,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h3",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "start",
+          "maxWidth": "170px",
+          "approxLines": 1,
+          "count": 14,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "0.064px",
+          "textAlign": "start",
+          "maxWidth": "339px",
+          "approxLines": 2,
+          "count": 14,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h3",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "500",
+          "lineHeight": "38.4px",
+          "letterSpacing": "-0.32px",
+          "textAlign": "start",
+          "maxWidth": "339px",
+          "approxLines": 4,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h4",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "22px",
+          "letterSpacing": "0.064px",
+          "textAlign": "start",
+          "maxWidth": "233px",
+          "approxLines": 1,
+          "count": 3,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "19.25px",
+          "letterSpacing": "0.056px",
+          "textAlign": "start",
+          "maxWidth": "233px",
+          "approxLines": 1,
+          "count": 3,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h4",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "48px",
+          "fontWeight": "500",
+          "lineHeight": "50.4px",
+          "textAlign": "start",
+          "maxWidth": "735px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px",
+          "textAlign": "center",
+          "maxWidth": "28px",
+          "approxLines": 2,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": "33px",
+          "textAlign": "start",
+          "maxWidth": "672px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "figcaption",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "start",
+          "maxWidth": "283px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "14px",
+          "letterSpacing": "0.35px",
+          "textAlign": "center",
+          "maxWidth": "16px",
+          "approxLines": 1,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "672px",
+          "approxLines": 7,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "64px",
+          "approxLines": 3,
+          "count": 2,
+          "sections": [
+            "footer"
+          ]
+        }
+      ],
+      "gradients": [],
+      "shadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "visual-dna",
+      "dark"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_layout_intelligence_9fccd4fa81fd",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "layout_intelligence",
+    "category": "grid_spacing",
+    "metadata": {
+      "container": {
+        "maxWidth": "1280px",
+        "alignment": "center"
+      },
+      "layout": {
+        "type": "flow",
+        "columns": 1,
+        "gap": "0px"
+      },
+      "spacingTokens": {
+        "sectionPaddingY": "0px",
+        "contentGap": "0px"
+      },
+      "levels": {
+        "page": {
+          "maxWidth": "1280px",
+          "alignment": "center",
+          "overflowX": false
+        },
+        "sections": [
+          {
+            "id": "header-1",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "fixed",
+            "rect": {
+              "width": 1440,
+              "height": 80,
+              "y": 0
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px"
+          },
+          {
+            "id": "section-2",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "relative",
+            "rect": {
+              "width": 1440,
+              "height": 385,
+              "y": 80
+            },
+            "padding": "48px 0px 0px 0px",
+            "margin": "80px 0px 0px 0px"
+          },
+          {
+            "id": "section-3",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 184,
+              "y": 999
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "32px 0px 0px 0px"
+          },
+          {
+            "id": "section-4",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 664,
+              "y": 1463
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "196px 0px 196px 0px"
+          },
+          {
+            "id": "section-5",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 963,
+              "y": 2406
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "280px 0px 280px 0px"
+          },
+          {
+            "id": "section-6",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 1059,
+              "y": 3649
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "280px 0px 280px 0px"
+          },
+          {
+            "id": "section-7",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 1089,
+              "y": 4988
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "280px 0px 280px 0px"
+          },
+          {
+            "id": "section-8",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "static",
+            "rect": {
+              "width": 1440,
+              "height": 1134,
+              "y": 6357
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "280px 0px 280px 0px"
+          },
+          {
+            "id": "section-9",
+            "display": "flex",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "flexDirection": "column",
+            "justifyContent": "normal",
+            "alignItems": "center",
+            "position": "relative",
+            "rect": {
+              "width": 1440,
+              "height": 632,
+              "y": 7771
+            },
+            "padding": "196px 0px 196px 0px",
+            "margin": "0px 0px 0px 0px"
+          },
+          {
+            "id": "footer-10",
+            "display": "block",
+            "columnGap": "normal",
+            "rowGap": "normal",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "position": "relative",
+            "rect": {
+              "width": 1440,
+              "height": 1006,
+              "y": 8402
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px"
+          }
+        ],
+        "components": [
+          {
+            "id": "comp_navigation_001",
+            "component": "navigation",
+            "variant": "outline",
+            "parentSectionId": "section_unclassified_009",
+            "count": 1,
+            "dimensions": {
+              "width": 1200,
+              "height": 958
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "none",
+            "typography": {
+              "fontSize": "16px",
+              "fontWeight": "400"
+            },
+            "boxShadow": "none",
+            "transition": "none"
+          },
+          {
+            "id": "comp_button_002",
+            "component": "button",
+            "variant": "ghost-button",
+            "parentSectionId": "section_header_001",
+            "count": 4,
+            "dimensions": {
+              "width": 75,
+              "height": 36
+            },
+            "padding": "8px 12px 8px 12px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "6px",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "none",
+            "typography": {
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            "boxShadow": "none",
+            "transition": "none"
+          },
+          {
+            "id": "comp_button_003",
+            "component": "button",
+            "variant": "ghost-button",
+            "parentSectionId": null,
+            "count": 2,
+            "dimensions": {
+              "width": 300,
+              "height": 88
+            },
+            "padding": "0px 16px 0px 16px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "8px",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "none",
+            "typography": {
+              "fontSize": "16px",
+              "fontWeight": "500"
+            },
+            "boxShadow": "none",
+            "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+          },
+          {
+            "id": "comp_button_004",
+            "component": "button",
+            "variant": "primary-cta",
+            "parentSectionId": "section_testimonials_008",
+            "count": 2,
+            "dimensions": {
+              "width": 28,
+              "height": 28
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "4px",
+            "background": "rgba(253, 252, 252, 0.16)",
+            "border": "none",
+            "typography": {
+              "fontSize": "12px",
+              "fontWeight": "500"
+            },
+            "boxShadow": "none",
+            "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+          },
+          {
+            "id": "comp_button_005",
+            "component": "button",
+            "variant": "ghost-button",
+            "parentSectionId": "section_testimonials_008",
+            "count": 2,
+            "dimensions": {
+              "width": 16,
+              "height": 16
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "none",
+            "typography": {
+              "fontSize": "14px",
+              "fontWeight": "400"
+            },
+            "boxShadow": "none",
+            "transition": "none"
+          },
+          {
+            "id": "comp_button_006",
+            "component": "button",
+            "variant": "ghost-button",
+            "parentSectionId": "section_footer_010",
+            "count": 2,
+            "dimensions": {
+              "width": 64,
+              "height": 64
+            },
+            "padding": "0px 0px 0px 0px",
+            "margin": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "none",
+            "typography": {
+              "fontSize": "16px",
+              "fontWeight": "400"
+            },
+            "boxShadow": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      "layoutComposition": "10 canonical sections"
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.85,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "layout"
+    ],
+    "reusability": {
+      "score": 0.85,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_section_intelligence_9a9f91860e44",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "section_intelligence",
+    "category": "page_sections",
+    "metadata": {
+      "sectionType": "mixed",
+      "sections": [
+        {
+          "id": "section_header_001",
+          "type": "header",
+          "semanticRole": "header",
+          "selector": "header:nth-of-type(1)",
+          "tagName": "header",
+          "order": 1,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 80
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "content": {
+            "headings": [],
+            "paragraphCount": 42,
+            "buttonCount": 9,
+            "imageCount": 10
+          },
+          "confidence": 0.95,
+          "evidence": "tag=header"
+        },
+        {
+          "id": "section_hero_002",
+          "type": "hero",
+          "semanticRole": "hero",
+          "selector": "section:nth-of-type(2)",
+          "tagName": "section",
+          "order": 2,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 385
+          },
+          "position": {
+            "x": 0,
+            "y": 80
+          },
+          "content": {
+            "headings": [
+              "Realtime sync forMarc apps",
+              "Realtime sync forMarc apps"
+            ],
+            "paragraphCount": 3,
+            "buttonCount": 2,
+            "imageCount": 6
+          },
+          "confidence": 0.95,
+          "evidence": "above-fold + h1"
+        },
+        {
+          "id": "section_logo_cloud_003",
+          "type": "logo_cloud",
+          "semanticRole": "logo_cloud",
+          "selector": "section:nth-of-type(3)",
+          "tagName": "section",
+          "order": 3,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 184
+          },
+          "position": {
+            "x": 0,
+            "y": 999
+          },
+          "content": {
+            "headings": [],
+            "paragraphCount": 0,
+            "buttonCount": 0,
+            "imageCount": 11
+          },
+          "confidence": 0.8,
+          "evidence": "social-proof/testimonial keywords"
+        },
+        {
+          "id": "section_unclassified_004",
+          "type": "unclassified",
+          "semanticRole": "unclassified",
+          "selector": "section:nth-of-type(4)",
+          "tagName": "section",
+          "order": 4,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 664
+          },
+          "position": {
+            "x": 0,
+            "y": 1463
+          },
+          "content": {
+            "headings": [
+              "Unlock the secret sauce behind world‑class products. In just a few lines of code."
+            ],
+            "paragraphCount": 0,
+            "buttonCount": 0,
+            "imageCount": 11
+          },
+          "confidence": 0.5,
+          "evidence": "tag=section"
+        },
+        {
+          "id": "section_unclassified_005",
+          "type": "unclassified",
+          "semanticRole": "unclassified",
+          "selector": "section:nth-of-type(5)",
+          "tagName": "section",
+          "order": 5,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 963
+          },
+          "position": {
+            "x": 0,
+            "y": 2406
+          },
+          "content": {
+            "headings": [
+              "Realtime infrastructure for collaborative AI.",
+              "Persistent shared data",
+              "Global edge network",
+              "Conflict resolution"
+            ],
+            "paragraphCount": 7,
+            "buttonCount": 0,
+            "imageCount": 4
+          },
+          "confidence": 0.5,
+          "evidence": "tag=section"
+        },
+        {
+          "id": "section_pricing_006",
+          "type": "pricing",
+          "semanticRole": "pricing",
+          "selector": "section:nth-of-type(6)",
+          "tagName": "section",
+          "order": 6,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 1059
+          },
+          "position": {
+            "x": 0,
+            "y": 3649
+          },
+          "content": {
+            "headings": [
+              "Build engaging agentic apps.",
+              "The building blocks for agentic, multiplayer apps.",
+              "Keep your users engaged",
+              "Onboard users faster, drive adoption"
+            ],
+            "paragraphCount": 8,
+            "buttonCount": 0,
+            "imageCount": 10
+          },
+          "confidence": 0.85,
+          "evidence": "pricing keywords"
+        },
+        {
+          "id": "section_unclassified_007",
+          "type": "unclassified",
+          "semanticRole": "unclassified",
+          "selector": "section:nth-of-type(7)",
+          "tagName": "section",
+          "order": 7,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 1089
+          },
+          "position": {
+            "x": 0,
+            "y": 4988
+          },
+          "content": {
+            "headings": [
+              "First‑class developer experience."
+            ],
+            "paragraphCount": 1,
+            "buttonCount": 0,
+            "imageCount": 1
+          },
+          "confidence": 0.5,
+          "evidence": "tag=section"
+        },
+        {
+          "id": "section_testimonials_008",
+          "type": "testimonials",
+          "semanticRole": "testimonials",
+          "selector": "section:nth-of-type(8)",
+          "tagName": "section",
+          "order": 8,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 1134
+          },
+          "position": {
+            "x": 0,
+            "y": 6357
+          },
+          "content": {
+            "headings": [
+              "A platform you can trust at scale.",
+              "Effortless scaling",
+              "Minimal configuration",
+              "No maintenance required"
+            ],
+            "paragraphCount": 6,
+            "buttonCount": 4,
+            "imageCount": 12
+          },
+          "confidence": 0.8,
+          "evidence": "social-proof/testimonial keywords"
+        },
+        {
+          "id": "section_unclassified_009",
+          "type": "unclassified",
+          "semanticRole": "unclassified",
+          "selector": "section:nth-of-type(9)",
+          "tagName": "section",
+          "order": 9,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 632
+          },
+          "position": {
+            "x": 0,
+            "y": 7771
+          },
+          "content": {
+            "headings": [
+              "Turn your product into the space where people and AI collaborate"
+            ],
+            "paragraphCount": 0,
+            "buttonCount": 0,
+            "imageCount": 1
+          },
+          "confidence": 0.5,
+          "evidence": "tag=section"
+        },
+        {
+          "id": "section_footer_010",
+          "type": "footer",
+          "semanticRole": "footer",
+          "selector": "footer:nth-of-type(10)",
+          "tagName": "footer",
+          "order": 10,
+          "visible": true,
+          "dimensions": {
+            "width": 1440,
+            "height": 1006
+          },
+          "position": {
+            "x": 0,
+            "y": 8402
+          },
+          "content": {
+            "headings": [],
+            "paragraphCount": 0,
+            "buttonCount": 2,
+            "imageCount": 10
+          },
+          "confidence": 0.95,
+          "evidence": "tag=footer"
+        }
+      ],
+      "slots": [
+        "section_header_001 (1440x80 @ y=0)",
+        "section_hero_002 (1440x385 @ y=80)",
+        "section_logo_cloud_003 (1440x184 @ y=999)",
+        "section_unclassified_004 (1440x664 @ y=1463)",
+        "section_unclassified_005 (1440x963 @ y=2406)",
+        "section_pricing_006 (1440x1059 @ y=3649)",
+        "section_unclassified_007 (1440x1089 @ y=4988)",
+        "section_testimonials_008 (1440x1134 @ y=6357)",
+        "section_unclassified_009 (1440x632 @ y=7771)",
+        "section_footer_010 (1440x1006 @ y=8402)"
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "sections"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_component_intelligence_537f525d5008",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "component_intelligence",
+    "category": "ui_primitives",
+    "metadata": {
+      "componentType": "navigation",
+      "variants": [
+        "navigation:outline(1)",
+        "button:ghost-button(4)",
+        "button:ghost-button(2)",
+        "button:primary-cta(2)",
+        "button:ghost-button(2)",
+        "button:ghost-button(2)"
+      ],
+      "specs": [
+        {
+          "id": "comp_navigation_001",
+          "component": "navigation",
+          "variant": "outline",
+          "parentSectionId": "section_unclassified_009",
+          "count": 1,
+          "dimensions": {
+            "width": 1200,
+            "height": 958
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_002",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_header_001",
+          "count": 4,
+          "dimensions": {
+            "width": 75,
+            "height": 36
+          },
+          "padding": "8px 12px 8px 12px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "6px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_003",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": null,
+          "count": 2,
+          "dimensions": {
+            "width": 300,
+            "height": 88
+          },
+          "padding": "0px 16px 0px 16px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+        },
+        {
+          "id": "comp_button_004",
+          "component": "button",
+          "variant": "primary-cta",
+          "parentSectionId": "section_testimonials_008",
+          "count": 2,
+          "dimensions": {
+            "width": 28,
+            "height": 28
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "4px",
+          "background": "rgba(253, 252, 252, 0.16)",
+          "border": "none",
+          "typography": {
+            "fontSize": "12px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+        },
+        {
+          "id": "comp_button_005",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_testimonials_008",
+          "count": 2,
+          "dimensions": {
+            "width": 16,
+            "height": 16
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_006",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_footer_010",
+          "count": 2,
+          "dimensions": {
+            "width": 64,
+            "height": 64
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "components"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_motion_intelligence_1570fd1e02a3",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "motion_intelligence",
+    "category": "animation_transition",
+    "metadata": {
+      "keyframes": [
+        "lb-animation-slide-down",
+        "lb-animation-slide-up",
+        "lb-animation-appear",
+        "lb-animation-disappear",
+        "lb-animation-shimmer-skeleton",
+        "lb-animation-shimmer-text",
+        "lb-animation-spin",
+        "lb-animation-shimmer-text-invert",
+        "spin",
+        "ping",
+        "pulse",
+        "fade-in"
+      ],
+      "transitions": [
+        "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)",
+        "opacity 0.15s cubic-bezier(0, 0, 0.2, 1)",
+        "transform, translate, scale, rotate 0.3s cubic-bezier(0.09, 1.12, 0.37, 1)",
+        "opacity 0.5s ease-out",
+        "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+      ],
+      "scrollTriggered": true
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.8,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "motion"
+    ],
+    "reusability": {
+      "score": 0.8,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_spatial_3d_intelligence_aa96e9b1111f",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "spatial_3d_intelligence",
+    "category": "webgl_3d",
+    "metadata": {
+      "libraries": [],
+      "depth": "2 canvas(es)"
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.85,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "3d"
+    ],
+    "reusability": {
+      "score": 0.85,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_interaction_intelligence_c8e95c1ceef9",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "interaction_intelligence",
+    "category": "hover_scroll",
+    "metadata": {
+      "hoverInteractions": [],
+      "interactiveComponents": [
+        "sticky-navbar"
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.8,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "interaction"
+    ],
+    "reusability": {
+      "score": 0.8,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_responsive_intelligence_2b638aab1a06",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "responsive_intelligence",
+    "category": "viewports",
+    "metadata": {
+      "desktopLayout": "1440px (navLinks=0, h1=60px, overflowX=false)",
+      "tabletLayout": "768px (navLinks=0, h1=48px, overflowX=false)",
+      "mobileLayout": "390px (navLinks=0, h1=36px, overflowX=false)",
+      "breakpoints": [
+        "1440px",
+        "1024px",
+        "768px",
+        "390px"
+      ],
+      "transformations": [
+        "desktop: sec1:1440x385(block), sec2:1440x184(block), sec3:1440x664(block), sec4:1440x963(block), sec5:1440x1059(block), sec6:1440x1089(block)",
+        "laptop: sec1:1024x358(block), sec2:1024x176(block), sec3:1024x618(block), sec4:1024x845(block), sec5:1024x1071(block), sec6:1024x881(block)",
+        "tablet: sec1:768x341(block), sec2:768x286(block), sec3:768x491(block), sec4:768x795(block), sec5:768x1028(block), sec6:768x835(block)",
+        "mobile: sec1:390x299(block), sec2:390x301(block), sec3:390x448(block), sec4:390x1026(block), sec5:390x943(block), sec6:390x1002(block)"
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "responsive"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_visual_effects_intelligence_cc4278857b66",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "visual_effects_intelligence",
+    "category": "blur_glow",
+    "metadata": {
+      "glassmorphism": false,
+      "blur": [],
+      "glow": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(3, 4, 4, 0.36) 0px 8px 12px 0px, rgba(3, 3, 4, 0.5) 0px 0px 1px 0px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(39, 38, 38) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(39, 38, 38) 0px 0px 0px 1px"
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.35,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "effects"
+    ],
+    "reusability": {
+      "score": 0.35,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_design_system_intelligence_fb0e2fb630ee",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "design_system_intelligence",
+    "category": "tokens",
+    "metadata": {
+      "designTokens": {
+        "--lightningcss-light": "initial",
+        "--lightningcss-dark": "",
+        "--font-sans-fallback": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "--font-mono-fallback": "\"Roboto Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace",
+        "--z-index-high": "99999",
+        "--z-index-higher": "999999",
+        "--z-index-highest": "10000000",
+        "--spacing-inner-gutter": "calc(var(--spacing) * 4)",
+        "--spacing-outer-gutter": "calc(var(--spacing) * 4)"
+      }
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "tokens"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_page_composition_intelligence_0b465bd5d020",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "page_composition_intelligence",
+    "category": "structure",
+    "metadata": {
+      "sectionOrder": [
+        "section_header_001:header",
+        "section_hero_002:hero",
+        "section_logo_cloud_003:logo_cloud",
+        "section_unclassified_004:unclassified",
+        "section_unclassified_005:unclassified",
+        "section_pricing_006:pricing",
+        "section_unclassified_007:unclassified",
+        "section_testimonials_008:testimonials",
+        "section_unclassified_009:unclassified",
+        "section_footer_010:footer"
+      ],
+      "contentDensity": "high",
+      "filteredStats": {
+        "zeroSizedFiltered": 2,
+        "hiddenFiltered": 0,
+        "nestedFiltered": 1
+      }
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "composition"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_design_recipes_d9e46b7a6019",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "design_recipes",
+    "category": "full_page",
+    "metadata": {
+      "site": "liveblocks.io",
+      "globalDesignIdentity": {
+        "theme": "dark",
+        "industry": "saas",
+        "headingFont": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFont": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+      },
+      "colorSystem": {
+        "palette": [
+          "#918D8D",
+          "#918D8D",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#000000",
+          "#FDFCFC29",
+          "#B7B4B4",
+          "#918D8D",
+          "#000000",
+          "#FFFFFF",
+          "#FDFCFC29",
+          "#FFFFFF",
+          "#6CEFCE"
+        ],
+        "semanticColors": [
+          {
+            "original": "rgb(145, 141, 141)",
+            "normalizedHex": "#918D8D",
+            "normalizedRgba": "rgba(145, 141, 141, 1)",
+            "alpha": 1,
+            "role": "accent",
+            "frequency": 73,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(145, 141, 141)",
+            "normalizedHex": "#918D8D",
+            "normalizedRgba": "rgba(145, 141, 141, 1)",
+            "alpha": 1,
+            "role": "secondary_text",
+            "frequency": 22,
+            "elements": [
+              "p"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(255, 255, 255)",
+            "normalizedHex": "#FFFFFF",
+            "normalizedRgba": "rgba(255, 255, 255, 1)",
+            "alpha": 1,
+            "role": "accent",
+            "frequency": 12,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(255, 255, 255)",
+            "normalizedHex": "#FFFFFF",
+            "normalizedRgba": "rgba(255, 255, 255, 1)",
+            "alpha": 1,
+            "role": "primary_button_text",
+            "frequency": 11,
+            "elements": [
+              "button",
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(255, 255, 255)",
+            "normalizedHex": "#FFFFFF",
+            "normalizedRgba": "rgba(255, 255, 255, 1)",
+            "alpha": 1,
+            "role": "primary_button_background",
+            "frequency": 5,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(0, 0, 0)",
+            "normalizedHex": "#000000",
+            "normalizedRgba": "rgba(0, 0, 0, 1)",
+            "alpha": 1,
+            "role": "primary_button_text",
+            "frequency": 5,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgba(253, 252, 252, 0.16)",
+            "normalizedHex": "#FDFCFC29",
+            "normalizedRgba": "rgba(253, 252, 252, 0.16)",
+            "alpha": 0.16,
+            "role": "primary_button_background",
+            "frequency": 3,
+            "elements": [
+              "a",
+              "button"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(183, 180, 180)",
+            "normalizedHex": "#B7B4B4",
+            "normalizedRgba": "rgba(183, 180, 180, 1)",
+            "alpha": 1,
+            "role": "secondary_text",
+            "frequency": 2,
+            "elements": [
+              "p"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(145, 141, 141)",
+            "normalizedHex": "#918D8D",
+            "normalizedRgba": "rgba(145, 141, 141, 1)",
+            "alpha": 1,
+            "role": "primary_button_text",
+            "frequency": 2,
+            "elements": [
+              "button"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(0, 0, 0)",
+            "normalizedHex": "#000000",
+            "normalizedRgba": "rgba(0, 0, 0, 1)",
+            "alpha": 1,
+            "role": "page_background",
+            "frequency": 1,
+            "elements": [
+              "body"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "directly_observed",
+            "confidence": 0.95
+          },
+          {
+            "original": "rgb(255, 255, 255)",
+            "normalizedHex": "#FFFFFF",
+            "normalizedRgba": "rgba(255, 255, 255, 1)",
+            "alpha": 1,
+            "role": "primary_text",
+            "frequency": 1,
+            "elements": [
+              "body"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "directly_observed",
+            "confidence": 0.95
+          },
+          {
+            "original": "rgba(253, 252, 252, 0.16)",
+            "normalizedHex": "#FDFCFC29",
+            "normalizedRgba": "rgba(253, 252, 252, 0.16)",
+            "alpha": 0.16,
+            "role": "border",
+            "frequency": 1,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(255, 255, 255)",
+            "normalizedHex": "#FFFFFF",
+            "normalizedRgba": "rgba(255, 255, 255, 1)",
+            "alpha": 1,
+            "role": "secondary_text",
+            "frequency": 1,
+            "elements": [
+              "p"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          },
+          {
+            "original": "rgb(108, 239, 206)",
+            "normalizedHex": "#6CEFCE",
+            "normalizedRgba": "rgba(108, 239, 206, 1)",
+            "alpha": 1,
+            "role": "accent",
+            "frequency": 1,
+            "elements": [
+              "a"
+            ],
+            "viewport": "desktop",
+            "source": "computed_css",
+            "reliability": "derived",
+            "confidence": 0.8
+          }
+        ]
+      },
+      "typographySystem": [
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "textAlign": "left",
+          "maxWidth": "75px",
+          "approxLines": 2,
+          "count": 4,
+          "sections": [
+            "header"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "textAlign": "center",
+          "maxWidth": "183px",
+          "approxLines": 1,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h1",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "60px",
+          "fontWeight": "500",
+          "lineHeight": "66px",
+          "letterSpacing": "-1.2px",
+          "textAlign": "center",
+          "maxWidth": "1344px",
+          "approxLines": 4,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": "27.5px",
+          "letterSpacing": "0.08px",
+          "textAlign": "center",
+          "maxWidth": "1792px",
+          "approxLines": 4,
+          "count": 6,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "300px",
+          "approxLines": 4,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "52px",
+          "fontWeight": "500",
+          "lineHeight": "57.2px",
+          "letterSpacing": "-1.04px",
+          "textAlign": "center",
+          "maxWidth": "896px",
+          "approxLines": 3,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "500",
+          "lineHeight": "27.5px",
+          "letterSpacing": "0.08px",
+          "textAlign": "start",
+          "maxWidth": "576px",
+          "approxLines": 1,
+          "count": 4,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h3",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "start",
+          "maxWidth": "170px",
+          "approxLines": 1,
+          "count": 14,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "0.064px",
+          "textAlign": "start",
+          "maxWidth": "339px",
+          "approxLines": 2,
+          "count": 14,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h3",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "500",
+          "lineHeight": "38.4px",
+          "letterSpacing": "-0.32px",
+          "textAlign": "start",
+          "maxWidth": "339px",
+          "approxLines": 4,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h4",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "22px",
+          "letterSpacing": "0.064px",
+          "textAlign": "start",
+          "maxWidth": "233px",
+          "approxLines": 1,
+          "count": 3,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "19.25px",
+          "letterSpacing": "0.056px",
+          "textAlign": "start",
+          "maxWidth": "233px",
+          "approxLines": 1,
+          "count": 3,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h4",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "48px",
+          "fontWeight": "500",
+          "lineHeight": "50.4px",
+          "textAlign": "start",
+          "maxWidth": "735px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px",
+          "textAlign": "center",
+          "maxWidth": "28px",
+          "approxLines": 2,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "p",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": "33px",
+          "textAlign": "start",
+          "maxWidth": "672px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "figcaption",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "start",
+          "maxWidth": "283px",
+          "approxLines": 2,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "14px",
+          "letterSpacing": "0.35px",
+          "textAlign": "center",
+          "maxWidth": "16px",
+          "approxLines": 1,
+          "count": 2,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "h2",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "672px",
+          "approxLines": 7,
+          "count": 1,
+          "sections": [
+            "section"
+          ]
+        },
+        {
+          "level": "button",
+          "fontFamily": "suisse, \"suisse Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "textAlign": "center",
+          "maxWidth": "64px",
+          "approxLines": 3,
+          "count": 2,
+          "sections": [
+            "footer"
+          ]
+        }
+      ],
+      "pageLayout": {
+        "container": {
+          "maxWidth": "1280px",
+          "alignment": "center"
+        },
+        "layout": {
+          "type": "flow",
+          "columns": 1,
+          "gap": "0px"
+        },
+        "spacingTokens": {
+          "sectionPaddingY": "0px",
+          "contentGap": "0px"
+        },
+        "levels": {
+          "page": {
+            "maxWidth": "1280px",
+            "alignment": "center",
+            "overflowX": false
+          },
+          "sections": [
+            {
+              "id": "header-1",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "fixed",
+              "rect": {
+                "width": 1440,
+                "height": 80,
+                "y": 0
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px"
+            },
+            {
+              "id": "section-2",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "relative",
+              "rect": {
+                "width": 1440,
+                "height": 385,
+                "y": 80
+              },
+              "padding": "48px 0px 0px 0px",
+              "margin": "80px 0px 0px 0px"
+            },
+            {
+              "id": "section-3",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 184,
+                "y": 999
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "32px 0px 0px 0px"
+            },
+            {
+              "id": "section-4",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 664,
+                "y": 1463
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "196px 0px 196px 0px"
+            },
+            {
+              "id": "section-5",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 963,
+                "y": 2406
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "280px 0px 280px 0px"
+            },
+            {
+              "id": "section-6",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 1059,
+                "y": 3649
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "280px 0px 280px 0px"
+            },
+            {
+              "id": "section-7",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 1089,
+                "y": 4988
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "280px 0px 280px 0px"
+            },
+            {
+              "id": "section-8",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "static",
+              "rect": {
+                "width": 1440,
+                "height": 1134,
+                "y": 6357
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "280px 0px 280px 0px"
+            },
+            {
+              "id": "section-9",
+              "display": "flex",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "flexDirection": "column",
+              "justifyContent": "normal",
+              "alignItems": "center",
+              "position": "relative",
+              "rect": {
+                "width": 1440,
+                "height": 632,
+                "y": 7771
+              },
+              "padding": "196px 0px 196px 0px",
+              "margin": "0px 0px 0px 0px"
+            },
+            {
+              "id": "footer-10",
+              "display": "block",
+              "columnGap": "normal",
+              "rowGap": "normal",
+              "justifyContent": "normal",
+              "alignItems": "normal",
+              "position": "relative",
+              "rect": {
+                "width": 1440,
+                "height": 1006,
+                "y": 8402
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px"
+            }
+          ],
+          "components": [
+            {
+              "id": "comp_navigation_001",
+              "component": "navigation",
+              "variant": "outline",
+              "parentSectionId": "section_unclassified_009",
+              "count": 1,
+              "dimensions": {
+                "width": 1200,
+                "height": 958
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)",
+              "border": "none",
+              "typography": {
+                "fontSize": "16px",
+                "fontWeight": "400"
+              },
+              "boxShadow": "none",
+              "transition": "none"
+            },
+            {
+              "id": "comp_button_002",
+              "component": "button",
+              "variant": "ghost-button",
+              "parentSectionId": "section_header_001",
+              "count": 4,
+              "dimensions": {
+                "width": 75,
+                "height": 36
+              },
+              "padding": "8px 12px 8px 12px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "6px",
+              "background": "rgba(0, 0, 0, 0)",
+              "border": "none",
+              "typography": {
+                "fontSize": "14px",
+                "fontWeight": "500"
+              },
+              "boxShadow": "none",
+              "transition": "none"
+            },
+            {
+              "id": "comp_button_003",
+              "component": "button",
+              "variant": "ghost-button",
+              "parentSectionId": null,
+              "count": 2,
+              "dimensions": {
+                "width": 300,
+                "height": 88
+              },
+              "padding": "0px 16px 0px 16px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "8px",
+              "background": "rgba(0, 0, 0, 0)",
+              "border": "none",
+              "typography": {
+                "fontSize": "16px",
+                "fontWeight": "500"
+              },
+              "boxShadow": "none",
+              "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+            },
+            {
+              "id": "comp_button_004",
+              "component": "button",
+              "variant": "primary-cta",
+              "parentSectionId": "section_testimonials_008",
+              "count": 2,
+              "dimensions": {
+                "width": 28,
+                "height": 28
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "4px",
+              "background": "rgba(253, 252, 252, 0.16)",
+              "border": "none",
+              "typography": {
+                "fontSize": "12px",
+                "fontWeight": "500"
+              },
+              "boxShadow": "none",
+              "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+            },
+            {
+              "id": "comp_button_005",
+              "component": "button",
+              "variant": "ghost-button",
+              "parentSectionId": "section_testimonials_008",
+              "count": 2,
+              "dimensions": {
+                "width": 16,
+                "height": 16
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)",
+              "border": "none",
+              "typography": {
+                "fontSize": "14px",
+                "fontWeight": "400"
+              },
+              "boxShadow": "none",
+              "transition": "none"
+            },
+            {
+              "id": "comp_button_006",
+              "component": "button",
+              "variant": "ghost-button",
+              "parentSectionId": "section_footer_010",
+              "count": 2,
+              "dimensions": {
+                "width": 64,
+                "height": 64
+              },
+              "padding": "0px 0px 0px 0px",
+              "margin": "0px 0px 0px 0px",
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)",
+              "border": "none",
+              "typography": {
+                "fontSize": "16px",
+                "fontWeight": "400"
+              },
+              "boxShadow": "none",
+              "transition": "none"
+            }
+          ]
+        }
+      },
+      "sectionOrder": [
+        "section_header_001:header",
+        "section_hero_002:hero",
+        "section_logo_cloud_003:logo_cloud",
+        "section_unclassified_004:unclassified",
+        "section_unclassified_005:unclassified",
+        "section_pricing_006:pricing",
+        "section_unclassified_007:unclassified",
+        "section_testimonials_008:testimonials",
+        "section_unclassified_009:unclassified",
+        "section_footer_010:footer"
+      ],
+      "pageStructure": [
+        {
+          "sectionId": "section_header_001",
+          "section": "header",
+          "order": 1,
+          "dimensions": {
+            "width": 1440,
+            "height": 80
+          },
+          "composition": {
+            "layout": "3-column",
+            "columnCount": 3,
+            "elements": [
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "12px",
+                "maxWidth": "0px"
+              },
+              {
+                "type": "cta-group",
+                "position": "below-description",
+                "layout": "horizontal"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "descriptionToCta": "0px"
+            }
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": [
+            {
+              "id": "comp_button_002",
+              "component": "button",
+              "variant": "ghost-button",
+              "dimensions": {
+                "width": 75,
+                "height": 36
+              },
+              "borderRadius": "6px",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "sectionId": "section_hero_002",
+          "section": "hero",
+          "order": 2,
+          "dimensions": {
+            "width": 1440,
+            "height": 385
+          },
+          "composition": {
+            "layout": "left-aligned-single-column",
+            "columnCount": 1,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "center",
+                "fontSize": "52px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {}
+          },
+          "container": {
+            "maxWidth": "1440px",
+            "actualWidth": 1440,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_logo_cloud_003",
+          "section": "logo_cloud",
+          "order": 3,
+          "dimensions": {
+            "width": 1440,
+            "height": 184
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_unclassified_004",
+          "section": "unclassified",
+          "order": 4,
+          "dimensions": {
+            "width": 1440,
+            "height": 664
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_unclassified_005",
+          "section": "unclassified",
+          "order": 5,
+          "dimensions": {
+            "width": 1440,
+            "height": 963
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_pricing_006",
+          "section": "pricing",
+          "order": 6,
+          "dimensions": {
+            "width": 1440,
+            "height": 1059
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "cta-group",
+                "position": "below-description",
+                "layout": "horizontal"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px",
+              "descriptionToCta": "128px"
+            }
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_unclassified_007",
+          "section": "unclassified",
+          "order": 7,
+          "dimensions": {
+            "width": 1440,
+            "height": 1089
+          },
+          "composition": {
+            "layout": "left-aligned-single-column",
+            "columnCount": 1,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "center",
+                "fontSize": "16px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {}
+          },
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "196px 0px 196px 0px"
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          },
+          "components": []
+        },
+        {
+          "sectionId": "section_testimonials_008",
+          "section": "testimonials",
+          "order": 8,
+          "dimensions": {
+            "width": 1440,
+            "height": 1134
+          },
+          "composition": null,
+          "container": null,
+          "backgroundLayers": null,
+          "components": [
+            {
+              "id": "comp_button_004",
+              "component": "button",
+              "variant": "primary-cta",
+              "dimensions": {
+                "width": 28,
+                "height": 28
+              },
+              "borderRadius": "4px",
+              "background": "rgba(253, 252, 252, 0.16)"
+            },
+            {
+              "id": "comp_button_005",
+              "component": "button",
+              "variant": "ghost-button",
+              "dimensions": {
+                "width": 16,
+                "height": 16
+              },
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "sectionId": "section_unclassified_009",
+          "section": "unclassified",
+          "order": 9,
+          "dimensions": {
+            "width": 1440,
+            "height": 632
+          },
+          "composition": null,
+          "container": null,
+          "backgroundLayers": null,
+          "components": [
+            {
+              "id": "comp_navigation_001",
+              "component": "navigation",
+              "variant": "outline",
+              "dimensions": {
+                "width": 1200,
+                "height": 958
+              },
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        {
+          "sectionId": "section_footer_010",
+          "section": "footer",
+          "order": 10,
+          "dimensions": {
+            "width": 1440,
+            "height": 1006
+          },
+          "composition": null,
+          "container": null,
+          "backgroundLayers": null,
+          "components": [
+            {
+              "id": "comp_button_006",
+              "component": "button",
+              "variant": "ghost-button",
+              "dimensions": {
+                "width": 64,
+                "height": 64
+              },
+              "borderRadius": "0px",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        }
+      ],
+      "componentPatterns": [
+        {
+          "id": "comp_navigation_001",
+          "component": "navigation",
+          "variant": "outline",
+          "parentSectionId": "section_unclassified_009",
+          "count": 1,
+          "dimensions": {
+            "width": 1200,
+            "height": 958
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_002",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_header_001",
+          "count": 4,
+          "dimensions": {
+            "width": 75,
+            "height": 36
+          },
+          "padding": "8px 12px 8px 12px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "6px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "14px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_003",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": null,
+          "count": 2,
+          "dimensions": {
+            "width": 300,
+            "height": 88
+          },
+          "padding": "0px 16px 0px 16px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+        },
+        {
+          "id": "comp_button_004",
+          "component": "button",
+          "variant": "primary-cta",
+          "parentSectionId": "section_testimonials_008",
+          "count": 2,
+          "dimensions": {
+            "width": 28,
+            "height": 28
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "4px",
+          "background": "rgba(253, 252, 252, 0.16)",
+          "border": "none",
+          "typography": {
+            "fontSize": "12px",
+            "fontWeight": "500"
+          },
+          "boxShadow": "none",
+          "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+        },
+        {
+          "id": "comp_button_005",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_testimonials_008",
+          "count": 2,
+          "dimensions": {
+            "width": 16,
+            "height": 16
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        },
+        {
+          "id": "comp_button_006",
+          "component": "button",
+          "variant": "ghost-button",
+          "parentSectionId": "section_footer_010",
+          "count": 2,
+          "dimensions": {
+            "width": 64,
+            "height": 64
+          },
+          "padding": "0px 0px 0px 0px",
+          "margin": "0px 0px 0px 0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "none",
+          "typography": {
+            "fontSize": "16px",
+            "fontWeight": "400"
+          },
+          "boxShadow": "none",
+          "transition": "none"
+        }
+      ],
+      "motionAndInteractions": {
+        "keyframes": [
+          "lb-animation-slide-down",
+          "lb-animation-slide-up",
+          "lb-animation-appear",
+          "lb-animation-disappear",
+          "lb-animation-shimmer-skeleton",
+          "lb-animation-shimmer-text",
+          "lb-animation-spin",
+          "lb-animation-shimmer-text-invert",
+          "spin",
+          "ping",
+          "pulse",
+          "fade-in"
+        ],
+        "transitions": [
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)",
+          "opacity 0.15s cubic-bezier(0, 0, 0.2, 1)",
+          "transform, translate, scale, rotate 0.3s cubic-bezier(0.09, 1.12, 0.37, 1)",
+          "opacity 0.5s ease-out",
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+        ],
+        "hoverInteractions": [],
+        "stickyNav": true
+      },
+      "visualEffects": {
+        "blurs": [],
+        "shadows": [
+          "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(3, 4, 4, 0.36) 0px 8px 12px 0px, rgba(3, 3, 4, 0.5) 0px 0px 1px 0px",
+          "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(39, 38, 38) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(39, 38, 38) 0px 0px 0px 1px"
+        ]
+      },
+      "responsiveBehavior": {
+        "desktopLayout": "1440px (navLinks=0, h1=60px, overflowX=false)",
+        "tabletLayout": "768px (navLinks=0, h1=48px, overflowX=false)",
+        "mobileLayout": "390px (navLinks=0, h1=36px, overflowX=false)",
+        "breakpoints": [
+          "1440px",
+          "1024px",
+          "768px",
+          "390px"
+        ],
+        "transformations": [
+          "desktop: sec1:1440x385(block), sec2:1440x184(block), sec3:1440x664(block), sec4:1440x963(block), sec5:1440x1059(block), sec6:1440x1089(block)",
+          "laptop: sec1:1024x358(block), sec2:1024x176(block), sec3:1024x618(block), sec4:1024x845(block), sec5:1024x1071(block), sec6:1024x881(block)",
+          "tablet: sec1:768x341(block), sec2:768x286(block), sec3:768x491(block), sec4:768x795(block), sec5:768x1028(block), sec6:768x835(block)",
+          "mobile: sec1:390x299(block), sec2:390x301(block), sec3:390x448(block), sec4:390x1026(block), sec5:390x943(block), sec6:390x1002(block)"
+        ]
+      },
+      "designTokens": {
+        "--lightningcss-light": "initial",
+        "--lightningcss-dark": "",
+        "--font-sans-fallback": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "--font-mono-fallback": "\"Roboto Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace",
+        "--z-index-high": "99999",
+        "--z-index-higher": "999999",
+        "--z-index-highest": "10000000",
+        "--spacing-inner-gutter": "calc(var(--spacing) * 4)",
+        "--spacing-outer-gutter": "calc(var(--spacing) * 4)"
+      },
+      "sourceIntelligenceIds": [
+        "di_visual_dna_a96dd65d2321",
+        "di_layout_intelligence_9fccd4fa81fd",
+        "di_section_intelligence_9a9f91860e44",
+        "di_visual_composition_intelligence_1c7f251a5a3e",
+        "di_component_intelligence_537f525d5008",
+        "di_motion_intelligence_1570fd1e02a3",
+        "di_spatial_3d_intelligence_aa96e9b1111f",
+        "di_interaction_intelligence_c8e95c1ceef9",
+        "di_responsive_intelligence_2b638aab1a06",
+        "di_visual_effects_intelligence_cc4278857b66",
+        "di_design_system_intelligence_fb0e2fb630ee",
+        "di_page_composition_intelligence_0b465bd5d020"
+      ],
+      "missingInformation": [],
+      "qualityReport": {
+        "canonicalSections": 10,
+        "unclassifiedSections": 4,
+        "duplicateSections": 0,
+        "zeroSizedFiltered": 2,
+        "nestedFiltered": 1,
+        "hiddenFiltered": 0,
+        "scores": {
+          "visualDna": 100,
+          "sectionIntelligence": 60,
+          "visualComposition": 70,
+          "componentIntelligence": 92,
+          "responsiveIntelligence": 99,
+          "designRecipeCompleteness": 84
+        },
+        "warnings": [
+          "4 section(s) could not be classified semantically.",
+          "Filtered 2 zero-sized element(s).",
+          "Filtered 1 nested/duplicate section(s)."
+        ]
+      },
+      "visualStyleIds": [
+        "di_visual_dna_a96dd65d2321"
+      ],
+      "layoutPatternIds": [
+        "di_layout_intelligence_9fccd4fa81fd"
+      ],
+      "motionIds": [
+        "di_motion_intelligence_1570fd1e02a3"
+      ],
+      "recipeSummary": "liveblocks.io (10 canonical sections, dark theme)"
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.84,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "recipe"
+    ],
+    "reusability": {
+      "score": 0.84,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": [
+      {
+        "targetId": "di_visual_dna_a96dd65d2321",
+        "type": "uses"
+      },
+      {
+        "targetId": "di_layout_intelligence_9fccd4fa81fd",
+        "type": "uses"
+      },
+      {
+        "targetId": "di_motion_intelligence_1570fd1e02a3",
+        "type": "uses"
+      }
+    ]
+  },
+  {
+    "id": "di_visual_composition_intelligence_1c7f251a5a3e",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks | Realtime and sync for the agentic web",
+      "industry": "saas"
+    },
+    "module": "visual_composition_intelligence",
+    "category": "sections",
+    "metadata": {
+      "sections": [
+        {
+          "sectionId": "section_header_001",
+          "sectionType": "header",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "3-column",
+            "columnCount": 3,
+            "elements": [
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "12px",
+                "maxWidth": "0px"
+              },
+              {
+                "type": "cta-group",
+                "position": "below-description",
+                "layout": "horizontal"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "descriptionToCta": "0px"
+            }
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_hero_002",
+          "sectionType": "hero",
+          "container": {
+            "maxWidth": "1440px",
+            "actualWidth": 1440,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "left-aligned-single-column",
+            "columnCount": 1,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "center",
+                "fontSize": "52px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {}
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_logo_cloud_003",
+          "sectionType": "logo_cloud",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_unclassified_004",
+          "sectionType": "unclassified",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_unclassified_005",
+          "sectionType": "unclassified",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px"
+            }
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_pricing_006",
+          "sectionType": "pricing",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "0px 0px 0px 0px"
+          },
+          "composition": {
+            "layout": "12-column",
+            "columnCount": 12,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "left",
+                "fontSize": "20px"
+              },
+              {
+                "type": "description",
+                "position": "below-heading",
+                "fontSize": "20px",
+                "maxWidth": "576px"
+              },
+              {
+                "type": "cta-group",
+                "position": "below-description",
+                "layout": "horizontal"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {
+              "headingToDescription": "20px",
+              "descriptionToCta": "128px"
+            }
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        },
+        {
+          "sectionId": "section_unclassified_007",
+          "sectionType": "unclassified",
+          "container": {
+            "maxWidth": "1280px",
+            "actualWidth": 1280,
+            "alignment": "center",
+            "padding": "196px 0px 196px 0px"
+          },
+          "composition": {
+            "layout": "left-aligned-single-column",
+            "columnCount": 1,
+            "elements": [
+              {
+                "type": "heading",
+                "position": "center",
+                "fontSize": "16px"
+              },
+              {
+                "type": "product-visual",
+                "position": "below-cta"
+              }
+            ],
+            "spacing": {}
+          },
+          "backgroundLayers": {
+            "type": "transparent",
+            "color": "rgba(0, 0, 0, 0)",
+            "hasGradient": false,
+            "hasBlurOrGlow": false
+          }
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\desktop.png",
+        "viewport": "desktop"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\tablet.png",
+        "viewport": "tablet"
+      },
+      {
+        "urlOrPath": "E:\\dassu\\project\\FullStackVercelClone\\vercelserver\\api-server\\data\\screenshots\\liveblocks.io\\mobile.png",
+        "viewport": "mobile"
+      }
+    ],
+    "confidence": 0.9,
+    "provenance": {
+      "extractedAt": "2026-12-26T10:34:58.913Z",
+      "extractor": "playwright_3pass_v1",
+      "method": "playwright_computed",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks.io",
+      "saas",
+      "visual-composition"
+    ],
+    "reusability": {
+      "score": 0.9,
+      "frameworks": [
+        "react",
+        "tailwind"
+      ]
+    },
+    "relations": []
+  },
+  {
+    "id": "di_design_recipes_nova_agency_ref",
+    "referenceWebsite": {
+      "url": "https://nova-agency.design/",
+      "domain": "nova-agency.design",
+      "title": "Nova Agency — Creative Digital Agency",
+      "industry": "agency"
+    },
+    "module": "design_recipes",
+    "category": "reference_visual_dna",
+    "confidence": 0.95,
+    "provenance": {
+      "extractedAt": "2026-12-26T00:00:00.000Z",
+      "extractor": "reference_visual_dna_v1",
+      "method": "manual_import",
+      "sourceUrl": "https://nova-agency.design/"
+    },
+    "tags": [
+      "nova",
+      "nova-agency",
+      "agency",
+      "creative",
+      "editorial",
+      "lime"
+    ],
+    "reusability": {
+      "score": 0.95,
+      "frameworks": [
+        "react",
+        "tailwind",
+        "css"
+      ]
+    },
+    "metadata": {
+      "designStyle": "Nova Agency — Editorial Creative Digital Agency",
+      "cssVariables": {
+        "--nova-background": "#08090D",
+        "--nova-background-secondary": "#101116",
+        "--nova-surface": "#151720",
+        "--nova-text-primary": "#F7F7F5",
+        "--nova-text-secondary": "#A4A5AD",
+        "--nova-text-muted": "#747681",
+        "--nova-accent-lime": "#D7FF45",
+        "--nova-accent-lime-soft": "rgba(215, 255, 69, 0.12)",
+        "--nova-border": "rgba(255, 255, 255, 0.12)",
+        "--nova-glow": "rgba(215, 255, 69, 0.18)"
+      },
+      "typography": {
+        "primaryFont": "Bold modern grotesk display sans-serif",
+        "h1": "clamp(52px, 7vw, 104px) / 0.98 / 700 / letter-spacing: -0.065em",
+        "body": "16px / 1.65 / #A4A5AD",
+        "microLabels": "Uppercase micro-labels for project categories and section identifiers"
+      },
+      "layoutRules": [
+        "Container: width: min(100% - 64px, 1440px); margin-inline: auto;",
+        "Hero: asymmetric 2-column grid (1.15fr 0.85fr), min-height: 90vh, gap: 48px, padding: 120px 0",
+        "Left-aligned oversized editorial headline (max-width: 850px) + right-side/background visual",
+        "Full-width portfolio sections, large image-to-text ratios, clear separation of services/projects/process/about"
+      ],
+      "components": {
+        "buttonPrimary": "padding: 14px 22px; border-radius: 4px; background: #D7FF45; color: #08090D; font-weight: 600; hover: translateY(-3px)",
+        "cards": "background: #151720; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; hover: translateY(-6px) + border-color rgba(215,255,69,0.5)"
+      },
+      "effectsAndMotion": [
+        "Oversized editorial typography, masked image reveals, staggered text/image entrances, image zoom on card hover",
+        "Subtle lime glow effects; avoid excessive neon glow or unnecessary animation"
+      ],
+      "responsiveRules": [
+        "@media (max-width: 768px): .nova-hero grid-template-columns: 1fr; min-height: auto; padding: 100px 0 64px; h1 font-size: clamp(44px, 12vw, 68px)"
+      ],
+      "dosAndDonts": [
+        "DO: Use intentional asymmetry, strong negative space, and large project imagery",
+        "DONT: Use generic SaaS card grids or excessive neon glow"
+      ]
+    }
+  },
+  {
+    "id": "di_design_recipes_liveblocks_ref",
+    "referenceWebsite": {
+      "url": "https://liveblocks.io/",
+      "domain": "liveblocks.io",
+      "title": "Liveblocks — Dark Minimal",
+      "industry": "saas"
+    },
+    "module": "design_recipes",
+    "category": "reference_visual_dna",
+    "confidence": 0.95,
+    "provenance": {
+      "extractedAt": "2026-12-26T00:00:00.000Z",
+      "extractor": "reference_visual_dna_v1",
+      "method": "manual_import",
+      "sourceUrl": "https://liveblocks.io/"
+    },
+    "tags": [
+      "liveblocks",
+      "dark-minimal",
+      "saas",
+      "developer",
+      "monochromatic"
+    ],
+    "reusability": {
+      "score": 0.95,
+      "frameworks": [
+        "react",
+        "tailwind",
+        "css"
+      ]
+    },
+    "metadata": {
+      "designStyle": "Liveblocks — Dark Minimal Technical SaaS",
+      "cssVariables": {
+        "--lb-background": "#000000",
+        "--lb-surface": "#0A0A0A",
+        "--lb-surface-elevated": "#161616",
+        "--lb-text-primary": "#FFFFFF",
+        "--lb-text-secondary": "#B7B4B4",
+        "--lb-text-muted": "#918D8D",
+        "--lb-text-subtle": "#635F5F",
+        "--lb-accent-purple": "#D165EC",
+        "--lb-accent-blue": "#88BEF2",
+        "--lb-accent-amber": "#EFD26C",
+        "--lb-border": "rgba(255, 255, 255, 0.12)",
+        "--lb-overlay": "rgba(253, 252, 252, 0.16)"
+      },
+      "typography": {
+        "primaryFont": "Suisse, Inter, sans-serif",
+        "monoFont": "JetBrains Mono, monospace",
+        "h1": "clamp(40px, 5vw, 60px) / 1.1 / 500 / letter-spacing: -0.02em",
+        "h2": "52px / 1.15 / 500",
+        "body": "14px / 1.6 / #B7B4B4"
+      },
+      "layoutRules": [
+        "Container: width: min(100% - 48px, 1536px); margin-inline: auto;",
+        "Hero: min-height: 85vh, centered flex column, padding: 120px 24px 96px, bg #000000",
+        "Hero H1 max-width: 950px; description p max-width: 580px; horizontal CTA group below",
+        "4px spacing grid (4px, 8px, 16px, 28px, 48px); radii: 4px, 6px, 8px"
+      ],
+      "components": {
+        "buttonPrimary": "padding: 10px 16px; border-radius: 6px; background: #FFFFFF; color: #000000; font-size: 14px; font-weight: 500; hover: translateY(-2px)",
+        "cards": "1px solid rgba(255,255,255,0.12), minimal shadows, subtle radial/mesh gradients"
+      },
+      "effectsAndMotion": [
+        "Subtle radial & mesh gradients, curved gradient arcs, selective purple (#D165EC) and blue (#88BEF2) highlights",
+        "Smooth reveal animations, opacity/translate transitions, respect prefers-reduced-motion"
+      ],
+      "responsiveRules": [
+        "@media (max-width: 768px): .lb-hero min-height: 75vh, padding: 96px 20px 64px; h1 font-size: clamp(36px, 10vw, 48px)"
+      ],
+      "dosAndDonts": [
+        "DO: Keep interface minimal, technical, spacious with fine 1px borders",
+        "DONT: Use heavy card shadows, excessively rounded buttons, or decorative color clutter"
+      ]
+    }
+  }
+]

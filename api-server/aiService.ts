@@ -2,7 +2,8 @@ import { createHash } from 'crypto';
 import { z } from 'zod';
 import { analyzeProjectFiles, buildRepoMap, findSymbolInFiles, getRelatedFiles } from './codeIntel';
 import { ActivityContext, truncateDetail } from './agentActivity';
-import { buildPalettePromptBlock, selectPalette } from './paletteLibrary';
+import { designStore } from './designIntelligence/store';
+import { ensureReferenceVisualDnaSeeded } from './designIntelligence/seedReferences';
 
 export interface GeneratedFile {
   path: string;
@@ -509,8 +510,8 @@ export function getLLMProvider(providerName?: string): LLMProvider {
   return factory();
 }
 
-const RETRIES = 3;
-const RETRY_DELAYS_MS = [2000, 5000, 10000];
+const RETRIES = 2;
+const RETRY_DELAYS_MS = [2000];
 
 function extractHttpStatus(err: unknown): number | null {
   const msg = err instanceof Error ? err.message : String(err);
@@ -592,7 +593,9 @@ async function generateJSONWithFallback(
             stage: 'generating',
             type: 'provider_fallback',
             status: 'warning',
-            title: nextProvider ? `Falling back from ${provider.name} to ${nextProvider}` : `${provider.name} failed`,
+            title: nextProvider
+              ? `Primary model failed. Switching to fallback model (${nextProvider})...`
+              : `${provider.name} failed`,
             detail: truncateDetail(message),
             provider: provider.name,
             model: provider.model,
@@ -600,14 +603,14 @@ async function generateJSONWithFallback(
           });
           break;
         }
-        const delayMs = RETRY_DELAYS_MS[attempt] ?? 5000;
-        console.warn(`[AI Retry] ${provider.name} attempt ${attempt + 1} failed; retrying in ${delayMs}ms...`);
+        const delayMs = RETRY_DELAYS_MS[attempt] ?? 2000;
+        console.warn(`[AI Retry] ${provider.name} attempt ${attempt + 1}/${RETRIES} failed; retrying in ${delayMs}ms...`);
         activity?.emit({
           stage: 'generating',
           type: 'provider_retry',
           status: 'warning',
-          title: `${provider.name} attempt ${attempt + 1} failed — retrying`,
-          detail: `${truncateDetail(message)} Retrying in ${delayMs / 1000}s…`,
+          title: `First attempt failed. Retrying (${attempt + 2}/${RETRIES})...`,
+          detail: `${provider.name}: ${truncateDetail(message)}`,
           provider: provider.name,
           model: provider.model,
         });
@@ -980,7 +983,8 @@ Rules:
   - Use strong typographic hierarchy (clear display headings, balanced body copy, muted secondary labels) and responsive grids (sm:, md:, lg:).
   - Split complex pages into clean, reusable components under src/components/*.tsx (e.g., Navbar.tsx, Hero.tsx, Features.tsx, Pricing.tsx, Footer.tsx).
   - Use realistic, domain-specific copy, metrics, and labels—never use "Lorem ipsum" or generic placeholder text.
-  - Add polished micro-interactions (hover transitions, active tab/toggle states, focus rings) and crisp lucide-react icons.`;
+  - Add polished micro-interactions (hover transitions, active tab/toggle states, focus rings) and crisp lucide-react icons.
+  - NEVER use deep-path imports like "lucide-react/Menu" or "lucide-react/dist/..."; ALWAYS use named imports from "lucide-react" (e.g., import { Menu, X } from "lucide-react").`;
 
 function extractJsonPayload(rawText: string): unknown {
   const trimmed = rawText.trim();
@@ -992,10 +996,22 @@ function extractJsonPayload(rawText: string): unknown {
   const firstBrace = trimmed.indexOf('{');
   const lastBrace = trimmed.lastIndexOf('}');
   if (firstBrace >= 0 && lastBrace > firstBrace) {
+    const candidate = trimmed.slice(firstBrace, lastBrace + 1);
     try {
-      return JSON.parse(trimmed.slice(firstBrace, lastBrace + 1));
+      return JSON.parse(candidate);
     } catch {
-      // fall through to the strict parse below for a clearer error
+      // Sanitize unescaped control chars inside JSON string literals (common in Nemotron/OSS models)
+      const sanitized = candidate.replace(/[\u0000-\u001F]+/g, (ch) => {
+        if (ch === '\n') return '\\n';
+        if (ch === '\r') return '\\r';
+        if (ch === '\t') return '\\t';
+        return ' ';
+      });
+      try {
+        return JSON.parse(sanitized);
+      } catch {
+        // fall through to the strict parse below for a clearer error
+      }
     }
   }
   return JSON.parse(trimmed);
@@ -1044,19 +1060,18 @@ export async function generateReactSite(
   let finalChanges: z.infer<typeof applyChangesActionSchema> | null = null;
   let usedProvider = providerOverride || process.env.AI_PROVIDER || 'gemini';
 
-  // Deterministic palette selection (locked block injected into the prompt —
-  // the LLM must follow it instead of inventing colors).
-  const paletteSelection = selectPalette(prompt);
-  userPrompt += `\n\n${buildPalettePromptBlock(paletteSelection.palette)}`;
+  // Retrieve reference Visual DNA / Design Intelligence (defaults to Nova Agency if no color/style specified)
+  ensureReferenceVisualDnaSeeded();
+  const designContext = designStore.buildDesignContextPrompt(prompt);
+  if (designContext) {
+    userPrompt += `\n\n${designContext}`;
+  }
   activity?.emit({
     stage: 'planning',
     type: 'tool_call',
     status: 'success',
-    title: `Researching design references — ${paletteSelection.palette.name} palette selected`,
-    detail:
-      paletteSelection.score > 0
-        ? `Matched keywords: ${paletteSelection.matchedKeywords.join(', ')}`
-        : 'Default palette (no keyword match)',
+    title: 'Researching design references — Design Intelligence selected',
+    detail: designContext ? 'Applied stored Visual DNA & design tokens (defaults to Nova Agency)' : 'Using default design tokens',
   });
 
   for (let step = 0; step < MAX_TOOL_STEPS; step++) {
@@ -1153,7 +1168,7 @@ export async function generateReactSite(
   const fileMap = new Map<string, string>();
   if (existingFiles.length > 0) {
     for (const [path, content] of existingFileMap.entries()) {
-      fileMap.set(path, content);
+      fileMap.set(path, sanitizeGeneratedCode(path, content));
     }
   } else {
     for (const [path, content] of Object.entries(BASE_TEMPLATE_FILES)) {
@@ -1161,13 +1176,25 @@ export async function generateReactSite(
     }
   }
 
+function sanitizeGeneratedCode(filePath: string, content: string): string {
+  if (!/\.(tsx?|jsx?|mjs)$/i.test(filePath)) return content;
+  return content.replace(
+    /import\s+([A-Za-z_$][\w$]*)\s+from\s+['"]lucide-react\/([A-Za-z0-9_-]+)['"];?/g,
+    (_match, localName: string, iconName: string) =>
+      localName === iconName
+        ? `import { ${iconName} } from 'lucide-react';`
+        : `import { ${iconName} as ${localName} } from 'lucide-react';`
+  );
+}
+
   // Merge AI-generated files
   for (const file of finalChanges.files) {
     const cleanPath = normalizePath(file.path);
     if (cleanPath === 'package.json') continue; // Protect base package.json structure
+    const sanitizedContent = sanitizeGeneratedCode(cleanPath, file.content);
     const isModified =
       existingFileMap.has(cleanPath) || (existingFiles.length === 0 && cleanPath in BASE_TEMPLATE_FILES);
-    fileMap.set(cleanPath, file.content);
+    fileMap.set(cleanPath, sanitizedContent);
     activity?.emit({
       stage: 'coding',
       type: isModified ? 'file_modified' : 'file_created',
@@ -1204,7 +1231,6 @@ export async function generateReactSite(
     files: mergedFiles,
     summary: finalChanges.summary,
     provider: usedProvider,
-    palette: { id: paletteSelection.palette.id, name: paletteSelection.palette.name },
   };
 }
 
