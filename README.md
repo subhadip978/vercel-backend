@@ -127,6 +127,72 @@ flowchart TD
 
 ---
 
+## Advanced Agentic Engineering
+
+The generation system is a **bounded agent**, not a single prompt: deterministic code narrows context and constrains design *before* any model is called, the model then works through a validated tool loop, and build + visual self-checks close the loop before anything is saved. Every stage emits structured activity events, so the whole run is observable live in the client.
+
+```mermaid
+flowchart LR
+  P["User prompt"] --> PS["Palette selector<br/>deterministic keywords"]
+  P --> CI["Code Intelligence<br/>repo map + AST intel"]
+  PS --> AG["Agent loop<br/>read · find · related · apply"]
+  CI --> AG
+  AG --> PC["Provider chain<br/>retry -> fallback"]
+  PC --> ZV["Zod validation"]
+  ZV --> SB["Sandbox build"]
+  SB -->|build error| FX["fixBuildErrorWithAI"]
+  FX --> SB
+  SB --> QA["Visual QA<br/>screenshot -> critique"]
+  QA -->|score below 7, max 1 fix| FD["fixDesignWithAI"]
+  FD --> QA
+  QA --> DB[("PostgreSQL<br/>ProjectFile + Conversation")]
+  AG -.-> EV["Socket.IO activity events"]
+  QA -.-> EV
+```
+
+**Context graph** — the orchestrator and the subsystems it coordinates:
+
+```mermaid
+flowchart TB
+  ORCH["AI Orchestrator<br/>aiService.ts"]
+  ORCH --> PAL["Palette Library<br/>13 palettes · adherence audit"]
+  ORCH --> CI2["Code Intelligence<br/>repo map · symbol search"]
+  ORCH --> PROV["Provider Chain<br/>5 providers · retry / fallback"]
+  ORCH --> SB2["Sandbox<br/>InstaBox verify + repair"]
+  ORCH --> QA2["Visual QA<br/>headless Chrome + vision critique"]
+  ORCH --> DB2[("PostgreSQL<br/>files · conversations")]
+  ORCH --> RT["Redis Pub/Sub<br/>Socket.IO activity stream"]
+```
+
+### Capability status — implemented vs experimental vs not yet
+
+Every row below was verified against the code. "Experimental" means the code path exists but is best-effort or disabled by default; "Not implemented" items are gaps, **not** features of this codebase today (there is no roadmap file in the repo).
+
+| Capability | Status | Evidence |
+| --- | --- | --- |
+| Multi-provider chain with retry/backoff and fallback | **Implemented** | `aiService.ts` — `gemini -> nemotron -> openrouter -> openai -> anthropic` |
+| Tool-calling edit agent (JSON actions, Zod-validated, capped tool steps) | **Implemented** | `aiService.ts` (`MAX_TOOL_STEPS`), `codeIntel.ts` repo map |
+| Deterministic palette selection + locked prompt block + adherence audit | **Implemented** | `paletteLibrary.ts` — no LLM call for selection |
+| Prompt guardrails (token-only colors with shades, icon whitelist, no external images, CTA/mobile/pricing rules) | **Implemented** | System prompt in `aiService.ts` |
+| Visual QA loop — temp build → headless screenshot → vision critique → at most 1 fix, keep-best | **Implemented** | `index.ts` Visual QA loop, `screenshotService.ts` |
+| Live agent activity (typed events, Redis Pub/Sub → Socket.IO, history endpoint) | **Implemented** | `agentActivity.ts`, `GET /agent/:projectId/history` |
+| Conversation + file memory | **Implemented** | Prisma `Conversation` / `ProjectFile` models |
+| Sandbox build verification + build-error self-repair (InstaBox) | **Experimental** | `sandboxService.ts` — runs only when a sandbox slot is available; on the free plan the slot was full during testing and generation degraded gracefully to unverified files |
+| Mobile Visual QA screenshots | **Experimental** | `screenshotService.ts` — implemented behind `AI_VISUAL_QA_MOBILE`, off by default |
+| Fallback-provider quality variance (e.g. Nemotron reasoning fallback can be slow or empty on some steps) | **Experimental** | Observed in live runs; the chain continues to the next provider |
+| Token-streaming generation | **Not implemented** | Provider calls are request/response JSON today; long generations can time out |
+| Automatic sandbox slot lifecycle (reuse/purge slots) | **Not implemented** | Slot-full currently degrades gracefully instead of being managed |
+| Default-on multi-viewport Visual QA scoring | **Not implemented** | Mobile QA is env-gated only (see above) |
+
+### Design principles
+
+- **Deterministic first** — palette choice, repo context, and palette auditing are plain code, not model judgment.
+- **Bounded autonomy** — tool-step caps, max-one visual fix, keep-best scoring, auth + rate limits on generation.
+- **Graceful degradation** — sandbox and Visual QA failures never fail the whole generation; unverified files are saved as-is.
+- **Observable by default** — palette, model, tool steps, files, build, and QA score are emitted as activity events in real time.
+
+---
+
 ## How AI website generation works
 
 `POST /ai/generate` (authenticated, rate-limited) runs a fixed pipeline in `api-server/aiService.ts`:
@@ -352,7 +418,6 @@ vercelserver/
 │   ├── agentActivity.ts # Structured agent-activity events
 │   ├── sandboxService.ts# InstaBox sandbox verification (graceful)
 │   ├── screenshotService.ts # Temp build + headless-Chrome Visual QA screenshots
-│   ├── designIntelligence/  # Design-token/guardrail knowledge
 │   └── prisma/          # schema.prisma + migrations
 ├── build-server/        # Dockerized build environment (clone, build, S3 upload, log streaming)
 │   ├── script.ts        # Build pipeline entrypoint
