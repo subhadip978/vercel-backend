@@ -79,3 +79,14 @@ model ProjectFile {
   @@unique([projectId, path])
 }
 
+model Conversation {
+  id            String   @id @default(uuid())
+  userId        String?  @map("user_id")
+  projectId     String?  @unique @map("project_id")
+  initialPrompt String   @map("initial_prompt")
+  status        String   @default("PREPARING")
+  messages      Json     @default("[]")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+}
+

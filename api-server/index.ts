@@ -305,8 +305,12 @@ import { capturePageScreenshots } from './screenshotService';
 import { getSandboxProvider } from './sandboxService';
 import { designIntelligenceRouter } from './designIntelligence/routes';
 import { aiRateLimiter, authRouter, requireAuth } from './auth';
+import { conversationsRouter } from './conversations';
 
+app.use('/auth', authRouter);
 app.use('/api/auth', authRouter);
+app.use('/conversations', conversationsRouter);
+app.use('/api/conversations', conversationsRouter);
 app.use('/api/design-intelligence', designIntelligenceRouter);
 
 app.post('/ai/generate', requireAuth, aiRateLimiter(10, 60_000), async (req: Request, res: Response) => {

@@ -5,6 +5,63 @@ import { ActivityContext, truncateDetail } from './agentActivity';
 import { designStore } from './designIntelligence/store';
 import { ensureReferenceVisualDnaSeeded } from './designIntelligence/seedReferences';
 
+export type LLMErrorCode = 'TRUNCATED' | 'EMPTY_RESPONSE' | 'MALFORMED_JSON' | 'SCHEMA_VALIDATION_FAILED';
+
+export class LLMResponseError extends Error {
+  constructor(
+    public readonly code: LLMErrorCode,
+    message: string,
+    public readonly provider: string,
+    public readonly finishReason?: string | null
+  ) {
+    super(message);
+    this.name = 'LLMResponseError';
+  }
+}
+
+export const GeneratedSiteSchema = z.object({
+  files: z
+    .array(
+      z.object({
+        path: z.string().min(1),
+        content: z.string(),
+      })
+    )
+    .min(1, 'Generated output must contain at least one file'),
+  summary: z.string().optional(),
+});
+
+export function validateAndParseLLMJson<T>(
+  rawText: string,
+  schema: z.ZodType<T>,
+  provider: string,
+  finishReason?: string | null
+): T {
+  if (finishReason === 'length') {
+    throw new LLMResponseError('TRUNCATED', `${provider} response truncated (finish_reason=length)`, provider, finishReason);
+  }
+  const trimmed = (rawText || '').trim();
+  if (!trimmed) {
+    throw new LLMResponseError('EMPTY_RESPONSE', `${provider} returned empty or whitespace-only content`, provider, finishReason);
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch (err) {
+    throw new LLMResponseError('MALFORMED_JSON', `${provider} returned malformed JSON: ${(err as Error).message}`, provider, finishReason);
+  }
+  const result = schema.safeParse(parsed);
+  if (!result.success) {
+    throw new LLMResponseError(
+      'SCHEMA_VALIDATION_FAILED',
+      `${provider} output failed schema validation: ${result.error.issues[0]?.message || 'invalid structure'}`,
+      provider,
+      finishReason
+    );
+  }
+  return result.data;
+}
+
 export interface GeneratedFile {
   path: string;
   content: string;
@@ -493,7 +550,61 @@ class NemotronProvider implements LLMProvider {
   }
 }
 
+class DeepSeekProvider implements LLMProvider {
+  readonly name = 'deepseek';
+  get model(): string { return process.env.DEEPSEEK_MODEL || 'deepseek-chat'; }
+
+  async generateJSON(systemPrompt: string, userPrompt: string): Promise<string> {
+    const apiKey = process.env.DEEPSEEK_API_KEY;
+    if (!apiKey) {
+      throw new Error('DEEPSEEK_API_KEY is not configured in environment variables');
+    }
+    const baseUrl = (process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: this.model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        temperature: 0.2,
+        max_tokens: 8192,
+        response_format: { type: 'json_object' },
+      }),
+    });
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`DeepSeek API error (${response.status}): ${errText}`);
+    }
+    const data = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string }; finish_reason?: string | null }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+    };
+    if (data.usage) {
+      const { prompt_tokens = 0, completion_tokens = 0, total_tokens = 0 } = data.usage;
+      console.log(
+        `\x1b[36m[DeepSeek]\x1b[0m tokens: \x1b[33min=${prompt_tokens}\x1b[0m \x1b[32mout=${completion_tokens}\x1b[0m \x1b[1mtotal=${total_tokens}\x1b[0m`
+      );
+    }
+    const choice = data.choices?.[0];
+    if (choice?.finish_reason === 'length') {
+      throw new LLMResponseError('TRUNCATED', 'DeepSeek response truncated at max_tokens (finish_reason=length)', 'deepseek', choice.finish_reason);
+    }
+    const text = choice?.message?.content?.trim();
+    if (!text) {
+      throw new LLMResponseError('EMPTY_RESPONSE', 'DeepSeek returned an empty response', 'deepseek', choice?.finish_reason);
+    }
+    return text;
+  }
+}
+
 const PROVIDERS: Record<string, () => LLMProvider> = {
+  deepseek: () => new DeepSeekProvider(),
   nemotron: () => new NemotronProvider(),
   gemini: () => new GeminiProvider(),
   openai: () => new OpenAIProvider(),
@@ -502,7 +613,7 @@ const PROVIDERS: Record<string, () => LLMProvider> = {
 };
 
 export function getLLMProvider(providerName?: string): LLMProvider {
-  const key = (providerName || process.env.AI_PROVIDER || 'gemini').toLowerCase().trim();
+  const key = (providerName || process.env.AI_PROVIDER || 'deepseek').toLowerCase().trim();
   const factory = PROVIDERS[key];
   if (!factory) {
     throw new Error(`Unsupported AI provider "${key}". Available: ${Object.keys(PROVIDERS).join(', ')}`);
@@ -529,8 +640,8 @@ function isPermanentError(err: unknown): boolean {
 }
 
 function getProviderChain(primaryOverride?: string): LLMProvider[] {
-  const primary = (primaryOverride || process.env.AI_PROVIDER || 'gemini').toLowerCase().trim();
-  const fallbacks = (process.env.AI_FALLBACK_PROVIDERS || 'nemotron,openrouter,openai,anthropic')
+  const primary = (primaryOverride || process.env.AI_PROVIDER || 'deepseek').toLowerCase().trim();
+  const fallbacks = (process.env.AI_FALLBACK_PROVIDERS || 'nemotron,gemini,openrouter,openai,anthropic')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
@@ -900,8 +1011,6 @@ createRoot(document.getElementById('root')!).render(
 @tailwind utilities;
 
 body {
-  background-color: #FBF6EF;
-  color: #292524;
   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -971,7 +1080,7 @@ Rules:
 - Use relative paths without leading slashes (e.g., "src/App.tsx", "src/components/Hero.tsx").
 - Do NOT overwrite vite.config.ts, tailwind.config.js, postcss.config.js, or package.json unless strictly necessary.
 - Ensure all imports exist and TypeScript types are valid so "vite build" succeeds cleanly.
-- Design tokens available in tailwind.config.js — use ONLY these custom colors plus default Tailwind palettes (stone, gray, amber with a shade number): cream (#FBF6EF, default page background), sand (#EFE3D3), ink (#1C1411), coffee/brown shades 50-900 (e.g. bg-coffee-900, text-coffee-800, bg-brown-700), ocean (bluish navy-blue scale, e.g. bg-ocean-600, text-ocean-900), lagoon (teal scale), grape (violet scale), blossom (rose/pink scale), mint (emerald scale), sunset (orange scale), midnight (deep-navy scale: midnight-900 #080D27 page background, midnight-800 #0C1838, midnight-600 #1B275A, midnight-300 #3C52D9 royal primary, midnight-100 #C4CBF5 and midnight-50 #EAEDFF lavender-white text), electric (cyan pop scale: electric-300 #2EF2FF), limepop (lime scale: limepop-300 #C8EA80), flare (pink scale: flare-300 #FF98E2) — each scale has shades 50-950 plus a DEFAULT. Gradient background tokens: bg-aurora (blue→violet→pink), bg-ocean-gradient (navy→blue→teal), bg-sunset-gradient (orange→rose→violet), bg-mint-gradient (dark green→mint), bg-midnight-glow (layered deep-navy), bg-electric-gradient (royal→electric cyan, for CTAs and gradient borders), bg-brainwave-conic (rainbow conic celebration ring), bg-sky-gradient (electric violet→sky). Choose the palette by industry: premium dark SaaS/fintech/AI → midnight + electric + limepop; futuristic AI → midnight + grape + flare; health/wellness/nature → lagoon + mint; beauty/food/fashion → blossom + sunset; premium/artisan → coffee/brown + amber. JS-Mastery-style depth techniques for dark palettes: large blurred glow orbs behind hero/product (absolute rounded-full bg-electric-300/20 blur-[120px] style divs), layered gradient card surfaces instead of flat color, inset top-edge highlights (shadow-inset-highlight), gradient-border buttons (p-[1.5px] gradient wrapper with dark inner), and an electric glow line on hover. Use gradient tokens for hero backgrounds with white text (check contrast) and shadow-glow for highlighted cards. NEVER use bare color names without a shade (bg-amber, text-amber, hover:bg-amber are INVALID and render transparent) and never invent color names. Amber must always carry a shade: bg-amber-600, text-amber-600, etc.
+- Color & theme rules: Strictly follow the user's requested color scheme, theme (dark or light), and visual identity. If no specific colors are requested, use the retrieved Design Intelligence tokens. Always set explicit Tailwind background and text classes on the root wrapper and sections, ensure high contrast, and NEVER use bare color names without a shade (e.g. bg-amber is invalid; use bg-amber-600).
 - Fonts: font-sans (Inter) is the default body font; use font-display (Georgia serif) for major section headings when an editorial feel fits.
 - Icons: import ONLY real lucide-react exports. Safe icons include: Coffee, Check, Star, Truck, ShieldCheck, ArrowRight, ArrowUpRight, Menu, X, ChevronDown, ChevronRight, Sparkles, Leaf, Clock, Award, Heart, Package, Flame, BarChart3, TrendingUp, Users, Zap, Sun, Moon. "CoffeeBean" does NOT exist — never use it or any icon you are unsure exists.
 - Images: NEVER reference image files or URLs (no /hero.jpg, no backgroundImage url(...), no unsplash/picsum links) — they will 404. Create visual richness with CSS only: layered gradients (bg-gradient-to-* or arbitrary values like bg-[radial-gradient(...)]), oversized translucent icon compositions, blurred color blobs, and subtle grid/line patterns.
@@ -1058,7 +1167,7 @@ export async function generateReactSite(
   }
 
   let finalChanges: z.infer<typeof applyChangesActionSchema> | null = null;
-  let usedProvider = providerOverride || process.env.AI_PROVIDER || 'gemini';
+  let usedProvider = providerOverride || process.env.AI_PROVIDER || 'deepseek';
 
   // Retrieve reference Visual DNA / Design Intelligence (defaults to Nova Agency if no color/style specified)
   ensureReferenceVisualDnaSeeded();
@@ -1066,6 +1175,7 @@ export async function generateReactSite(
   if (designContext) {
     userPrompt += `\n\n${designContext}`;
   }
+  userPrompt += `\n\nOUTPUT BUDGET RULE: Keep the generated app concise and modular (5-7 focused files, no bloated dummy data arrays or repetitive boilerplate) so the entire JSON response fits comfortably under 8,192 output tokens.`;
   activity?.emit({
     stage: 'planning',
     type: 'tool_call',

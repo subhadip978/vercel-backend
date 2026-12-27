@@ -46,8 +46,21 @@ export function signJwt(payload: AuthUser): string {
   return `${header}.${body}.${sig}`;
 }
 
+const revokedTokens = new Map<string, number>();
+
+function revokeToken(token: string): void {
+  // Store until token's natural TTL expires
+  revokedTokens.set(token, Date.now() + TOKEN_TTL_SEC * 1000);
+  // Opportunistic cleanup of expired entries
+  const now = Date.now();
+  for (const [t, exp] of revokedTokens.entries()) {
+    if (exp < now) revokedTokens.delete(t);
+  }
+}
+
 export function verifyJwt(token: string): AuthUser | null {
   try {
+    if (revokedTokens.has(token)) return null;
     const parts = token.split('.');
     if (parts.length !== 3) return null;
     const [header, body, sig] = parts;
@@ -154,8 +167,12 @@ authRouter.post('/login', async (req: Request, res: Response) => {
   return res.json({ token, user: { id: user.id, email: user.email, name: user.name } });
 });
 
-authRouter.post('/logout', (_req: Request, res: Response) => {
-  res.clearCookie('auth_token');
+authRouter.post('/logout', (req: Request, res: Response) => {
+  const token = extractToken(req);
+  if (token) {
+    revokeToken(token);
+  }
+  res.clearCookie('auth_token', { httpOnly: true, sameSite: 'lax' });
   return res.json({ ok: true });
 });
 

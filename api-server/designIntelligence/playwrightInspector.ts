@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { chromium, Page } from 'playwright';
+import type { Page } from 'playwright';
 import { extractResponsiveComparison, extractVisualDnaAndLayout } from './extractors/foundation';
 import { buildCanonicalSectionRegistry } from './extractors/sectionRegistry';
 import { extractComponentSpecs, extractVisualComposition } from './extractors/visualComposition';
@@ -64,6 +64,7 @@ export async function inspectAndExtractSite(
   const screenshotDir = path.resolve(process.cwd(), 'data', 'screenshots', domain.replace(/[^a-zA-Z0-9.-]/g, '_'));
   fs.mkdirSync(screenshotDir, { recursive: true });
 
+  const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });

@@ -49,6 +49,7 @@ services:
       - AI_VISUAL_QA_MAX_FIXES=${AI_VISUAL_QA_MAX_FIXES:-1}
       - INSTABOX_API_KEY=${INSTABOX_API_KEY:-}
       - INSTABOX_TEMPLATE=${INSTABOX_TEMPLATE:-agent-browser}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
     depends_on:
       redis:
         condition: service_healthy
