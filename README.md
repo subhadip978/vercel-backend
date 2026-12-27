@@ -19,7 +19,7 @@ flowchart TD
 
     subgraph Control_Plane ["Control Plane"]
         direction TB
-        API[API Server (Express)]
+        API["API Server (Express)"]
         DB[(PostgreSQL)]
     end
 
